@@ -2332,6 +2332,19 @@ page === "quiz"
 
     });
 
-    update();
+       update();
+
+    document.addEventListener(
+        "learnique-materials-changed",
+        () => {
+
+            if (account && scope()) {
+
+                void loadMaterials();
+
+            }
+
+        }
+    );
 
 }

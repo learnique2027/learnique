@@ -1501,3 +1501,20 @@ import("./methods.js").then(({ initMethods }) => {
     console.error("Learnique Lernmethoden:", error.message);
 
 });
+// LERN-KI VERBINDEN
+
+Promise.all([
+
+    import("./ai.js"),
+
+    import("./ai-engine.js")
+
+]).then(([{ initAI }, { generateLocalAI }]) => {
+
+    initAI(() => currentUser, generateLocalAI);
+
+}).catch(error => {
+
+    console.error("Learnique KI:", error.message);
+
+});
