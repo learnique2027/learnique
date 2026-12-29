@@ -1,0 +1,367 @@
+/* LEARNIQUE – LERNMETHODEN */
+
+#methodsArea {
+    margin-top: 20px;
+    color: #205c56;
+}
+
+#subpage:has(#methodsArea:not([hidden])) #subpageDescription {
+    display: none;
+}
+
+/* STARTBEREICH */
+
+.lq-method-hero {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 32px;
+    background: linear-gradient(125deg, #ccece3, #f0faf6);
+    border: 1px solid #d5ece6;
+    border-radius: 24px;
+}
+
+.lq-method-hero h2 {
+    font: 600 30px "Playfair Display", Georgia, serif;
+    margin-bottom: 12px;
+}
+
+.lq-method-hero p {
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+.lq-method-hero-art {
+    flex-shrink: 0;
+    font-size: 65px;
+    color: #319e92;
+    transform: rotate(-10deg);
+}
+
+/* NAVIGATION */
+
+.lq-method-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 24px 0;
+}
+
+.lq-method-tab {
+    padding: 12px 19px;
+    border-radius: 30px;
+    background: white;
+    color: #205c56;
+    border: 1px solid #d5eae3;
+    font: 600 13px "DM Sans", sans-serif;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.lq-method-tab.active {
+    background: #319e92;
+    border-color: #319e92;
+    color: white;
+}
+
+/* BUTTONS */
+
+.lq-method-primary,
+.lq-method-secondary {
+    padding: 12px 19px;
+    border-radius: 25px;
+    font: 600 13px "DM Sans", sans-serif;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.lq-method-primary {
+    border: none;
+    background: #319e92;
+    color: white;
+}
+
+.lq-method-primary:hover:not(:disabled) {
+    background: #267c72;
+}
+
+.lq-method-secondary {
+    border: 1px solid #cde7df;
+    background: #eaf6f0;
+    color: #205c56;
+}
+
+.lq-method-secondary:hover:not(:disabled) {
+    background: #d3eee4;
+}
+
+#methodsArea button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+/* FILTER UND SUCHE */
+
+.lq-method-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.lq-method-filters select,
+.lq-method-filters input {
+    flex: 1;
+    min-width: 160px;
+    background: white;
+    color: #205c56;
+    padding: 13px;
+    border-radius: 12px;
+    border: 1px solid #d5eae3;
+    font: 400 14px "DM Sans", sans-serif;
+}
+
+/* LERNMETHODEN-KARTEN */
+
+.lq-method-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(240px, 100%), 1fr)
+    );
+    gap: 17px;
+}
+
+.lq-method-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+    background: white;
+    border: 1px solid #dcece7;
+    border-radius: 21px;
+    box-shadow: 0 5px 16px #205c5608;
+    transition: box-shadow .2s, transform .2s;
+}
+
+.lq-method-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px #205c5615;
+}
+
+.lq-method-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.lq-method-symbol {
+    width: 65px;
+    height: 65px;
+    display: grid;
+    place-items: center;
+    border-radius: 18px;
+    background: #d9f1e9;
+    color: #319e92;
+    font-size: 32px;
+}
+
+.lq-method-card h3 {
+    font: 600 22px "Playfair Display", Georgia, serif;
+    color: #205c56;
+}
+
+.lq-method-card p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #527c73;
+}
+
+.lq-method-category {
+    align-self: flex-start;
+    padding: 5px 10px;
+    background: #edf8f4;
+    color: #397f72;
+    border-radius: 15px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.lq-method-subjects {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.lq-method-subjects span {
+    padding: 5px 9px;
+    background: #f0f7f4;
+    border-radius: 10px;
+    font-size: 11px;
+    color: #527c73;
+}
+
+.lq-method-card > .lq-method-primary {
+    margin-top: auto;
+}
+
+/* FAVORITEN */
+
+.lq-method-favorite {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    background: #f1f8f5;
+    border: 1px solid #dcece7;
+    border-radius: 50%;
+    color: #319e92;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.lq-method-favorite.active {
+    background: #ccece3;
+    color: #267c72;
+}
+
+/* METHODEN DETAILS */
+
+.lq-method-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 850px;
+    margin: 20px auto;
+    padding: 30px;
+    background: white;
+    border: 1px solid #dcece7;
+    border-radius: 24px;
+}
+
+.lq-method-detail h2 {
+    font: 600 30px "Playfair Display", Georgia, serif;
+}
+
+.lq-method-detail h3 {
+    font: 600 21px "Playfair Display", Georgia, serif;
+}
+
+.lq-method-detail p,
+.lq-method-detail li {
+    line-height: 1.8;
+    color: #527c73;
+}
+
+.lq-method-detail ol,
+.lq-method-detail ul {
+    padding-left: 25px;
+}
+
+.lq-method-example {
+    padding: 20px;
+    border-radius: 17px;
+    background: #e5f5ee;
+    line-height: 1.7;
+}
+
+/* LERNMETHODEN-TEST */
+
+.lq-method-test {
+    max-width: 750px;
+    margin: 20px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 30px;
+    background: white;
+    border: 1px solid #dcece7;
+    border-radius: 24px;
+}
+
+.lq-method-test h3 {
+    font: 600 25px/1.5 "Playfair Display", Georgia, serif;
+}
+
+.lq-method-test progress {
+    width: 100%;
+    height: 10px;
+    accent-color: #319e92;
+}
+
+.lq-method-test-option {
+    padding: 17px;
+    background: #f5fbf8;
+    color: #205c56;
+    border: 1px solid #d5eae3;
+    border-radius: 14px;
+    text-align: left;
+    font: 500 14px "DM Sans", sans-serif;
+    cursor: pointer;
+}
+
+.lq-method-test-option:hover {
+    background: #d9f1e9;
+    border-color: #a3d8cc;
+}
+
+/* TESTERGEBNIS UND LEERE BEREICHE */
+
+.lq-method-result {
+    padding: 26px;
+    background: linear-gradient(135deg, #ccece3, #f0faf6);
+    border-radius: 20px;
+    text-align: center;
+}
+
+.lq-method-result h2 {
+    font: 600 28px "Playfair Display", Georgia, serif;
+    margin-bottom: 10px;
+}
+
+.lq-method-empty {
+    padding: 36px 20px;
+    text-align: center;
+    border: 1px dashed #c9e6de;
+    border-radius: 18px;
+    background: #f7fcfa;
+    color: #648e89;
+}
+
+.lq-method-message {
+    font-size: 13px;
+    color: #527c73;
+    margin: 10px 0;
+}
+
+/* HANDYANSICHT */
+
+@media (max-width: 600px) {
+
+    .lq-method-hero,
+    .lq-method-detail,
+    .lq-method-test {
+        padding: 20px;
+    }
+
+    .lq-method-hero h2 {
+        font-size: 23px;
+    }
+
+    .lq-method-hero-art {
+        font-size: 42px;
+    }
+
+    .lq-method-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .lq-method-filters {
+        flex-direction: column;
+    }
+
+}

@@ -1,0 +1,378 @@
+/* LEARNIQUE – LERN-KI */
+
+#aiArea {
+    margin-top: 20px;
+    color: #205c56;
+}
+
+#subpage:has(#aiArea:not([hidden])) #subpageDescription {
+    display: none;
+}
+
+/* KI STARTBEREICH */
+
+.lq-ai-hero {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 32px;
+    background: linear-gradient(120deg, #ccece3, #effaf6);
+    border: 1px solid #d5ece6;
+    border-radius: 25px;
+}
+
+.lq-ai-hero h2 {
+    font: 600 32px "Playfair Display", Georgia, serif;
+    margin-bottom: 12px;
+}
+
+.lq-ai-hero p {
+    color: #527c73;
+    line-height: 1.7;
+}
+
+.lq-ai-sparkles {
+    flex-shrink: 0;
+    color: #319e92;
+    font-size: 70px;
+    letter-spacing: 8px;
+}
+
+/* FUNKTIONSKARTEN */
+
+.lq-ai-modes {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin: 22px 0;
+}
+
+.lq-ai-mode {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    gap: 9px;
+    padding: 20px;
+    background: white;
+    color: #205c56;
+    border: 1px solid #dcece7;
+    border-radius: 20px;
+    font-family: "DM Sans", sans-serif;
+    transition: .2s;
+    cursor: pointer;
+}
+
+.lq-ai-mode:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px #205c5610;
+}
+
+.lq-ai-mode.active {
+    background: #e0f3eb;
+    border-color: #85c9bb;
+}
+
+.lq-ai-mode-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    background: #d1ece3;
+    border-radius: 13px;
+    color: #319e92;
+    font-size: 25px;
+}
+
+.lq-ai-mode strong {
+    font-size: 15px;
+}
+
+.lq-ai-mode small {
+    color: #648e89;
+    line-height: 1.5;
+}
+
+/* KI EINGABEBEREICH */
+
+.lq-ai-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 25px;
+    background: white;
+    border: 1px solid #dcece7;
+    border-radius: 24px;
+}
+
+.lq-ai-panel h3 {
+    font: 600 25px "Playfair Display", Georgia, serif;
+}
+
+.lq-ai-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #205c56;
+}
+
+.lq-ai-field textarea,
+.lq-ai-field select,
+.lq-ai-field input {
+    width: 100%;
+    padding: 14px;
+    color: #205c56;
+    background: #f8fcfa;
+    border: 1px solid #cde7df;
+    border-radius: 13px;
+    font: 400 14px "DM Sans", sans-serif;
+}
+
+.lq-ai-field textarea {
+    min-height: 180px;
+    line-height: 1.7;
+    resize: vertical;
+}
+
+.lq-ai-field textarea:focus,
+.lq-ai-field select:focus,
+.lq-ai-field input:focus {
+    outline: 2px solid #a3d8cc;
+    outline-offset: 2px;
+}
+
+/* EINSTELLUNGEN */
+
+.lq-ai-options {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(150px, 100%), 1fr)
+    );
+    gap: 14px;
+}
+
+.lq-ai-checkboxes {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.lq-ai-checkboxes label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 14px;
+    background: #edf8f4;
+    border-radius: 12px;
+    color: #205c56;
+    font-size: 13px;
+}
+
+.lq-ai-checkboxes input {
+    accent-color: #319e92;
+}
+
+/* BUTTONS */
+
+.lq-ai-primary,
+.lq-ai-secondary {
+    padding: 13px 20px;
+    border-radius: 25px;
+    font: 600 13px "DM Sans", sans-serif;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.lq-ai-primary {
+    border: none;
+    color: white;
+    background: #319e92;
+}
+
+.lq-ai-primary:hover:not(:disabled) {
+    background: #267c72;
+}
+
+.lq-ai-secondary {
+    color: #205c56;
+    background: #edf8f4;
+    border: 1px solid #cde7df;
+}
+
+.lq-ai-secondary:hover:not(:disabled) {
+    background: #d7eee5;
+}
+
+#aiArea button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.lq-ai-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* LERNASSISTENT CHAT */
+
+.lq-ai-chat {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 18px;
+    background: #f7fcfa;
+    border: 1px solid #e0eee8;
+    border-radius: 18px;
+    max-height: 480px;
+    overflow-y: auto;
+}
+
+.lq-ai-message {
+    max-width: 90%;
+    padding: 15px 20px;
+    border-radius: 18px;
+    line-height: 1.7;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.lq-ai-message.user {
+    align-self: flex-end;
+    background: #d2eee5;
+    color: #205c56;
+    border-bottom-right-radius: 5px;
+}
+
+.lq-ai-message.assistant {
+    align-self: flex-start;
+    background: white;
+    border: 1px solid #dcece7;
+    border-bottom-left-radius: 5px;
+}
+
+.lq-ai-chat-input textarea {
+    min-height: 80px;
+}
+
+/* GENERIERTE ERGEBNISSE */
+
+.lq-ai-result {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 25px;
+    margin-top: 20px;
+    background: #ffffff;
+    border: 1px solid #d5eae3;
+    border-radius: 23px;
+}
+
+.lq-ai-result h3 {
+    font: 600 25px "Playfair Display", Georgia, serif;
+}
+
+.lq-ai-result-text {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.8;
+    font-size: 14px;
+    color: #205c56;
+}
+
+.lq-ai-result-card {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 18px;
+    background: #edf8f4;
+    border: 1px solid #d5eae3;
+    border-radius: 15px;
+    overflow-wrap: anywhere;
+}
+
+/* LADEANIMATION */
+
+.lq-ai-loading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #319e92;
+    font-size: 14px;
+}
+
+.lq-ai-loading::before {
+    content: "";
+    width: 18px;
+    height: 18px;
+    border: 2px solid #cde7df;
+    border-top-color: #319e92;
+    border-radius: 50%;
+    animation: lq-ai-spin .8s linear infinite;
+}
+
+@keyframes lq-ai-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lq-ai-loading::before {
+        animation: none;
+    }
+}
+
+/* HINWEISE */
+
+.lq-ai-status {
+    color: #527c73;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.lq-ai-status.error {
+    color: #a24949;
+}
+
+/* HANDY UND TABLET */
+
+@media (max-width: 1000px) {
+
+    .lq-ai-modes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .lq-ai-hero,
+    .lq-ai-panel,
+    .lq-ai-result {
+        padding: 18px;
+    }
+
+    .lq-ai-hero h2 {
+        font-size: 24px;
+    }
+
+    .lq-ai-sparkles {
+        font-size: 40px;
+    }
+
+    .lq-ai-mode {
+        padding: 14px;
+    }
+
+    .lq-ai-message {
+        max-width: 100%;
+    }
+
+}

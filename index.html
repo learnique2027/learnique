@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learnique – Fall in Love with learning</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- STARTSEITE -->
+    <div id="landingPage">
+        <header><a href="index.html" class="logo">learnique<span>.</span></a></header>
+        <main class="hero">
+            <div class="background-circle circle-one"></div>
+            <div class="background-circle circle-two"></div>
+            <div class="orbit"></div>
+            <div class="floating-note note-one" aria-hidden="true">
+                <div class="note-heading">study notes ♡</div>
+                <div class="note-line"></div><div class="note-line"></div>
+                <div class="note-line short"></div><div class="note-line"></div>
+                <div class="note-line short"></div><span class="note-heart">♡</span>
+            </div>
+            <div class="floating-note note-two" aria-hidden="true">
+                <span class="card-star">✦</span><p>little steps,</p><p>big dreams.</p>
+            </div>
+            <div class="floating-note note-three" aria-hidden="true"><p>you got this!</p><span>♡</span></div>
+            <div class="floating-book" aria-hidden="true">
+                <div class="book-page"><i></i><i></i><i></i><i></i></div>
+                <div class="book-page"><i></i><i></i><i></i><i></i></div>
+            </div>
+            <span class="sparkle star-one" aria-hidden="true">✧</span>
+            <span class="sparkle star-two" aria-hidden="true">✦</span>
+            <span class="sparkle star-three" aria-hidden="true">✧</span>
+            <span class="sparkle star-four" aria-hidden="true">✧</span>
+            <span class="sparkle star-five" aria-hidden="true">✦</span>
+            <div class="hero-content">
+                <p class="eyebrow">✧ WELCOME TO YOUR LEARNING ERA</p>
+                <h1>Fall in Love<br><em>with learning.</em></h1>
+                <p class="hero-description">Dein persönlicher Ort zum Lernen, Entdecken und Wachsen.<br>Gestalte deinen Lernalltag so einzigartig wie dich selbst.</p>
+                <button class="primary-btn" id="startBtn" type="button">Jetzt loslegen →</button>
+                <p class="small-text">Learn at your own pace. ♡</p>
+                <p id="connectionMessage" role="status"></p>
+            </div>
+            <div class="bottom-text">LEARN · CREATE · CONNECT · GROW</div>
+        </main>
+    </div>
+
+    <!-- ANMELDEFENSTER -->
+    <dialog id="authModal" class="auth-modal">
+        <div class="auth-card">
+            <button type="button" class="close-btn" id="closeAuth" aria-label="Schließen">×</button>
+            <div class="auth-logo">learnique<span>.</span></div>
+            <div class="auth-divider"></div>
+            <h2 id="authTitle">Konto erstellen</h2>
+            <p id="authDescription" class="auth-description">Erstelle dein persönliches Learnique-Konto.</p>
+            <div class="auth-tabs">
+                <button type="button" id="showLogin">Anmelden</button>
+                <button type="button" id="showRegister" class="active">Registrieren</button>
+            </div>
+            <form id="authForm">
+                <div class="input-group" id="usernameGroup">
+                    <label for="username">Benutzername</label>
+                    <input type="text" id="username" placeholder="Benutzername eingeben" autocomplete="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]{3,24}" required>
+                </div>
+                <div class="input-group">
+                    <label for="email">E-Mail-Adresse</label>
+                    <input type="email" id="email" placeholder="name@beispiel.at" autocomplete="email" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Passwort</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="password" placeholder="Passwort eingeben" autocomplete="new-password" minlength="8" required>
+                        <button type="button" id="togglePassword" class="password-toggle">Anzeigen</button>
+                    </div>
+                </div>
+                <button type="submit" class="auth-submit" id="submitBtn" disabled>Konto erstellen →</button>
+                <p id="authMessage" role="status" aria-live="polite"></p>
+            </form>
+            <div class="auth-switch"><span id="switchText">Bereits ein Konto?</span><button type="button" id="switchMode">Jetzt anmelden</button></div>
+        </div>
+    </dialog>
+
+    <!-- GESCHÜTZTER ANZEIGEBEREICH -->
+    <section id="dashboard" hidden>
+        <aside class="workspace-sidebar">
+            <button class="workspace-brand" type="button" data-page="overview" aria-label="Learnique – Übersicht">
+                <span class="brand-orbit" aria-hidden="true"></span>
+                <span class="brand-spark" aria-hidden="true">✦</span>
+                <span class="workspace-wordmark">learnique<span>.</span></span>
+                <span class="workspace-tagline">YOUR STUDY SPACE</span>
+            </button>
+            <nav class="workspace-navigation" aria-label="Lernbereiche">
+                <div class="nav-group-label">WORKSPACE</div>
+                <button type="button" class="workspace-nav active" data-page="overview"><span data-icon="home"></span>Übersicht</button>
+                <button type="button" class="workspace-nav" data-page="ai"><span data-icon="sparkles"></span>Lern-KI</button>
+                <button type="button" class="workspace-nav" data-page="library"><span data-icon="folder"></span>Bibliothek</button>
+                <button type="button" class="workspace-nav" data-page="cards"><span data-icon="layers"></span>Karteikarten</button>
+                <button type="button" class="workspace-nav" data-page="summaries"><span data-icon="file"></span>Zusammenfassungen</button>
+                <button type="button" class="workspace-nav" data-page="quiz"><span data-icon="brain"></span>Quiz</button>
+                <button type="button" class="workspace-nav" data-page="planner"><span data-icon="calendar"></span>Lernplan</button>
+                <button type="button" class="workspace-nav" data-page="methods"><span data-icon="bulb"></span>Lernmethoden</button>
+                <div class="nav-group-label community-label">COMMUNITY</div>
+                <button type="button" class="workspace-nav" data-page="friends"><span data-icon="users"></span>Freunde</button>
+                <button type="button" class="workspace-nav" data-page="groups"><span data-icon="chat"></span>Lerngruppen</button>
+            </nav>
+            <button type="button" class="workspace-profile" data-page="profile">
+                <span class="avatar" data-icon="user"></span>
+                <span class="profile-label"><strong id="sidebarUsername">Mein Konto</strong><small>Mein Profil</small></span>
+                <span data-icon="settings"></span>
+            </button>
+            <button type="button" id="logoutBtn" class="workspace-logout"><span data-icon="logout"></span>Abmelden</button>
+        </aside>
+
+        <div class="workspace-main">
+            <div class="workspace-toolbar">
+                <div class="toolbar-date"><span data-icon="calendar"></span><span id="currentDate"></span></div>
+                <div class="toolbar-actions">
+                    <button class="icon-button" id="searchBtn" type="button" aria-label="Lernbereich suchen"><span data-icon="search"></span></button>
+                    <button class="avatar toolbar-avatar" data-page="profile" type="button" aria-label="Mein Profil"><span data-icon="user"></span></button>
+                </div>
+            </div>
+
+            <div id="overviewPage" class="overview-grid">
+                <section class="workspace-banner">
+                    <div class="banner-copy">
+                        <p class="banner-greeting">WELCOME BACK, <span id="displayUsername"></span></p>
+                        <h2>Fall in Love<br><em>with learning.</em></h2>
+                    </div>
+                    <div class="banner-art" aria-hidden="true"></div>
+                </section>
+
+                <div class="workspace-two">
+                    <section class="workspace-card week-card">
+                        <div class="card-heading"><span data-icon="calendar"></span><h2>Meine Woche</h2></div>
+                        <div class="week-controls">
+                            <button id="weekPrev" type="button" class="icon-button" aria-label="Vorherige Woche"><span data-icon="left"></span></button>
+                            <div id="weekDays" class="week-days"></div>
+                            <button id="weekNext" type="button" class="icon-button" aria-label="Nächste Woche"><span data-icon="right"></span></button>
+                        </div>
+                        <p class="card-foot" id="weekStatus"><span data-icon="check-circle"></span><span id="selectedDateLabel">Keine Lerntermine geplant.</span></p>
+                    </section>
+                    <section class="workspace-card tasks-card">
+                        <div class="card-heading"><span data-icon="check-square"></span><h2>Meine Aufgaben</h2><button id="addTaskBtn" type="button" class="square-button" aria-label="Aufgabe hinzufügen"><span data-icon="plus"></span></button></div>
+                        <form id="taskForm" class="task-form" hidden>
+                            <input id="taskInput" placeholder="Neue Aufgabe" maxlength="120" required aria-label="Neue Aufgabe">
+                            <button type="submit" class="workspace-button">Hinzufügen</button>
+                        </form>
+                        <ul id="taskList" class="task-list"></ul>
+                        <button type="button" id="emptyTaskBtn" class="task-empty"><span data-icon="square"></span>Aufgabe hinzufügen …</button>
+                        <p class="card-foot"><span data-icon="check-circle"></span><span id="taskStatus">Noch keine Aufgaben.</span></p>
+                    </section>
+                </div>
+
+                <section class="materials-section">
+                    <h2 class="section-title">Weiterlernen</h2>
+                    <button type="button" class="materials-card" data-page="library">
+                        <span class="material-icon" data-icon="book"></span>
+                        <span class="material-copy"><strong>Deine Lernmaterialien</strong><span>Noch keine Lernmaterialien vorhanden.</span></span>
+                        <span class="materials-art" aria-hidden="true"></span>
+                        <span class="round-arrow" data-icon="arrow-right"></span>
+                    </button>
+                </section>
+
+                <div class="workspace-two bottom-grid">
+                    <section class="focus-card">
+                        <div class="focus-ring" id="focusRing">
+                            <div class="focus-ring-center"><span id="focusTime">25:00</span></div>
+                        </div>
+                        <div class="focus-copy">
+                            <p class="widget-label"><span data-icon="timer"></span>FOCUS SPACE</p>
+                            <h2>Time to focus.</h2>
+                            <div class="timer-actions">
+                                <button id="focusStart" class="workspace-button" type="button"><span data-icon="play"></span><span id="focusButtonText">Fokus starten</span></button>
+                                <button id="focusReset" class="icon-button" type="button" aria-label="Timer zurücksetzen" title="Timer zurücksetzen" hidden><span data-icon="reset"></span></button>
+                            </div>
+                            <p id="focusStatus" role="status" aria-live="polite"></p>
+                        </div>
+                        <span class="widget-star" aria-hidden="true">✧</span>
+                    </section>
+
+                    <section class="garden-card">
+                        <div class="garden-copy">
+                            <p class="widget-label"><span data-icon="leaf"></span>LEARNING GARDEN</p>
+                            <h2>Watch your<br>knowledge grow.</h2>
+                            <p id="gardenStatus" aria-live="polite">Dein Garten beginnt mit der ersten Lerneinheit.</p>
+                        </div>
+                        <div class="garden-visual" aria-hidden="true">
+                            <div class="garden-plant plant-one"></div>
+                            <div class="garden-plant plant-two"></div>
+                            <div class="garden-plant plant-three"></div>
+                        </div>
+                    </section>
+                </div>
+                <p id="localNotice" class="storage-notice">Aufgaben und Gartenfortschritt werden vorerst in diesem Browser gespeichert.</p>
+            </div>
+
+            <section id="subpage" class="workspace-card subpage" hidden>
+                <button class="back-link" type="button" data-page="overview">← Zur Übersicht</button>
+                <h2 id="subpageTitle"></h2>
+                <p id="subpageDescription"></p>
+                <div id="profileDetails" hidden>
+                    <div class="profile-detail"><span>Benutzername</span><strong id="profileUsername"></strong></div>
+                    <div class="profile-detail"><span>E-Mail-Adresse</span><strong id="userEmail"></strong></div>
+                </div>
+            </section>
+        </div>
+        <dialog id="searchDialog" class="search-dialog">
+            <div class="search-heading"><h2>Lernbereich suchen</h2><button id="closeSearch" class="icon-button" type="button" aria-label="Schließen">×</button></div>
+            <input id="searchInput" type="search" placeholder="z. B. Karteikarten" autocomplete="off" aria-label="Lernbereich suchen">
+            <div id="searchResults"></div>
+        </dialog>
+    </section>
+    <script type="module" src="app.js"></script>
+</body>
+</html>

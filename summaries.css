@@ -1,0 +1,183 @@
+
+/* LEARNIQUE – ZUSAMMENFASSUNGEN */
+
+.lq-note-art span {
+    font-style: normal;
+    font-size: 46px;
+    color: #319e92;
+}
+
+.lq-summary-art {
+    background: linear-gradient(135deg, #dcefe9, #eaf8f3);
+}
+
+/* FORMATIERUNG */
+
+.lq-summary-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    padding: 11px;
+    border-radius: 12px;
+    background: #e7f5ef;
+    border: 1px solid #d5eae1;
+}
+
+.lq-summary-toolbar button {
+    background: white;
+    padding: 8px 13px;
+    border-radius: 9px;
+}
+
+.lq-summary-toolbar .lq-bold-tool {
+    font-weight: 800;
+}
+
+.lq-summary-toolbar .lq-highlight-tool {
+    background: #d6eee0;
+}
+
+/* EDITOR UND VORSCHAU */
+
+.lq-summary-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 16px;
+}
+
+.lq-summary-writing,
+.lq-summary-preview-column {
+    min-width: 0;
+}
+
+.lq-summary-preview-column {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 13px;
+    color: #205c56;
+}
+
+#materialsArea .lq-summary-writing textarea {
+    min-height: 380px;
+    line-height: 1.7;
+    resize: vertical;
+}
+
+/* LERNZETTEL */
+
+.lq-summary-paper {
+    min-height: 380px;
+    background: #fff;
+    border: 1px solid #d7e9e3;
+    border-radius: 17px;
+    padding: 23px;
+    box-shadow: 0 6px 20px #205c5609;
+    color: #205c56;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+#materialsArea .lq-summary-paper h2 {
+    font: 700 25px/1.3 "Playfair Display", Georgia, serif;
+    margin: 15px 0 8px;
+    color: #205c56;
+}
+
+#materialsArea .lq-summary-paper h3 {
+    font-size: 19px;
+    margin: 12px 0 6px;
+    color: #24796d;
+}
+
+#materialsArea .lq-summary-paper p {
+    margin: 3px 0;
+    font-size: 15px;
+    color: #315a53;
+    white-space: pre-wrap;
+}
+
+.lq-summary-paper ul {
+    padding-left: 22px;
+    margin: 8px 0;
+}
+
+.lq-summary-paper li {
+    padding-left: 3px;
+    margin-bottom: 3px;
+    white-space: pre-wrap;
+}
+
+.lq-summary-paper mark {
+    background: #bceadd;
+    color: #205c56;
+    border-radius: 3px;
+    padding: 0 2px;
+}
+
+.lq-summary-paper strong {
+    color: #164840;
+}
+
+.lq-summary-space {
+    height: 10px;
+}
+
+#materialsArea .lq-summary-placeholder {
+    color: #648e89;
+    font-style: italic;
+}
+
+/* LESEMODUS */
+
+.lq-summary-reader {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 32px;
+}
+
+#materialsArea .lq-summary-reader .lq-summary-title {
+    font-size: clamp(26px, 4vw, 40px);
+    margin-top: 0;
+}
+
+.lq-summary-reader small {
+    color: #648e89;
+}
+
+.lq-summary-body {
+    margin-top: 20px;
+    padding-top: 12px;
+    border-top: 1px solid #d7e9e3;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+
+    .lq-summary-columns {
+        grid-template-columns: 1fr;
+    }
+
+    #materialsArea .lq-summary-writing textarea,
+    .lq-summary-paper {
+        min-height: 260px;
+    }
+
+}
+
+/* HANDY */
+
+@media (max-width: 600px) {
+
+    .lq-summary-paper,
+    .lq-summary-reader {
+        padding: 18px;
+    }
+
+    .lq-summary-toolbar {
+        padding: 8px;
+    }
+
+}

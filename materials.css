@@ -1,0 +1,363 @@
+
+/* LEARNIQUE – LERNMATERIALIEN */
+
+#materialsArea {
+    margin-top: 20px;
+    color: #205c56;
+}
+
+/* KREATIVER BANNER */
+
+.lq-material-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 28px;
+    border-radius: 22px;
+    background: linear-gradient(125deg, #ccece3, #edf9f5);
+    border: 1px solid #d5ece6;
+}
+
+.lq-material-banner-copy {
+    flex: 1;
+    min-width: 0;
+}
+
+#materialsArea .lq-material-banner-copy p {
+    color: #2b665c;
+    line-height: 1.65;
+    margin-bottom: 16px;
+}
+
+.lq-material-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+/* BUTTONS */
+
+.lq-material-primary,
+.lq-material-secondary,
+.lq-material-delete {
+    padding: 11px 16px;
+    border: 0;
+    border-radius: 24px;
+    font: 600 13px "DM Sans", sans-serif;
+    transition: background .2s, transform .2s;
+}
+
+.lq-material-primary {
+    background: #319e92;
+    color: white;
+}
+
+.lq-material-secondary {
+    background: #ecf7f3;
+    color: #205c56;
+    border: 1px solid #cce6df;
+}
+
+.lq-material-delete {
+    background: transparent;
+    color: #a24949;
+}
+
+.lq-material-primary:hover:not(:disabled) {
+    background: #205c56;
+}
+
+.lq-material-secondary:hover:not(:disabled) {
+    background: #d7eee7;
+}
+
+.lq-material-delete:hover:not(:disabled) {
+    background: #fff0ef;
+}
+
+#materialsArea button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+/* KARTEIKARTEN-ILLUSTRATION */
+
+.lq-card-art {
+    position: relative;
+    width: 112px;
+    height: 110px;
+    flex: 0 0 112px;
+}
+
+.lq-card-art::before,
+.lq-card-art span {
+    content: "";
+    position: absolute;
+    top: 12px;
+    left: 18px;
+    width: 72px;
+    height: 86px;
+    border-radius: 9px;
+    box-shadow: 0 7px 18px #205c5615;
+}
+
+.lq-card-art::before {
+    background: #a3d8cc;
+    transform: rotate(12deg);
+}
+
+.lq-card-art span {
+    display: grid;
+    place-items: center;
+    left: 8px;
+    background: #fff;
+    color: #319e92;
+    font: italic 600 44px Georgia, serif;
+    transform: rotate(-12deg);
+}
+
+.lq-card-art i {
+    position: absolute;
+    right: 0;
+    top: 0;
+    color: #319e92;
+    font-size: 24px;
+}
+
+/* ÜBERSCHRIFT UND LEERER BEREICH */
+
+.lq-material-heading {
+    font: 600 25px "Playfair Display", Georgia, serif;
+    margin: 24px 0 15px;
+}
+
+.lq-material-empty {
+    padding: 35px 20px;
+    text-align: center;
+    background: #f7fcfa;
+    border: 1px dashed #c9e6de;
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.lq-empty-symbol {
+    font-size: 40px;
+    color: #319e92;
+}
+
+/* KARTEIKARTENSETS */
+
+.lq-material-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(240px, 100%), 1fr)
+    );
+    gap: 15px;
+}
+
+.lq-set {
+    background: #fff;
+    border: 1px solid #dcece7;
+    border-radius: 20px;
+    padding: 17px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    overflow-wrap: anywhere;
+}
+
+.lq-set-art {
+    min-height: 78px;
+    display: grid;
+    place-items: center;
+    background: #d9f1e9;
+    color: #319e92;
+    font-size: 39px;
+    border-radius: 13px;
+}
+
+.lq-set small {
+    color: #648e89;
+}
+
+.lq-set h3 {
+    font: 600 20px "Playfair Display", Georgia, serif;
+}
+
+.lq-set .lq-material-actions {
+    margin-top: auto;
+}
+
+.lq-set .lq-material-actions button {
+    padding: 9px 12px;
+    font-size: 12px;
+}
+
+/* KARTEIKARTEN ERSTELLEN */
+
+.lq-material-editor {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.lq-material-editor-top,
+.lq-editor-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.lq-material-editor-top h3 {
+    font: 600 23px "Playfair Display", Georgia, serif;
+}
+
+.lq-material-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #205c56;
+}
+
+.lq-material-field input,
+.lq-material-field textarea {
+    width: 100%;
+    padding: 13px;
+    color: #205c56;
+    background: #f9fdfb;
+    border: 1px solid #cde4dd;
+    border-radius: 11px;
+    font: 400 14px "DM Sans", sans-serif;
+}
+
+.lq-material-field textarea {
+    resize: vertical;
+}
+
+.lq-card-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.lq-editor-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px;
+    background: #edf8f4;
+    border: 1px solid #d6ebe4;
+    border-radius: 17px;
+}
+
+.lq-material-message {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.lq-material-editor > .lq-material-primary {
+    align-self: flex-start;
+}
+
+/* LERNMODUS */
+
+.lq-study-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.lq-study-panel h3 {
+    margin: 0;
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+
+.lq-study-progress {
+    width: min(100%, 500px);
+    height: 12px;
+    accent-color: #319e92;
+}
+
+.lq-study-card {
+    width: min(100%, 650px);
+    min-height: 265px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 30px;
+    background: linear-gradient(130deg, #d0eee6, #f8fdfb);
+    border: 1px solid #bfe2d7;
+    border-radius: 24px;
+    color: #205c56;
+    box-shadow: 0 8px 22px #205c5610;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.lq-study-card small {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #397f72;
+}
+
+.lq-study-card strong {
+    max-width: 100%;
+    font: 600 clamp(18px, 3vw, 29px)/1.4 "DM Sans", sans-serif;
+}
+
+.lq-study-card span {
+    font-size: 12px;
+    color: #648e89;
+}
+
+.lq-study-actions {
+    justify-content: center;
+}
+
+.lq-study-finished {
+    padding: 25px;
+    text-align: center;
+    color: #205c56;
+    font: 600 25px "Playfair Display", Georgia, serif;
+}
+
+/* HANDY-DESIGN */
+
+@media (max-width: 600px) {
+
+    .lq-material-banner {
+        padding: 17px;
+        gap: 8px;
+    }
+
+    .lq-card-art {
+        flex-basis: 80px;
+        width: 80px;
+        transform: scale(.75);
+        transform-origin: center;
+    }
+
+    .lq-set {
+        padding: 12px;
+    }
+
+    .lq-study-card {
+        padding: 20px;
+        min-height: 220px;
+    }
+
+}
