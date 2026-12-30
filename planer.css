@@ -1,0 +1,366 @@
+/* LEARNIQUE – LERNPLAN */
+
+#plannerArea {
+    margin-top: 20px;
+    color: #205c56;
+}
+
+#subpage:has(#plannerArea:not([hidden])) #subpageDescription {
+    display: none;
+}
+
+/* KALENDER LAYOUT */
+
+.lq-planner-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 20px;
+    align-items: start;
+}
+
+.lq-planner-calendar,
+.lq-planner-sidebar,
+.lq-planner-upcoming {
+    background: white;
+    padding: 23px;
+    border: 1px solid #dcece7;
+    border-radius: 24px;
+}
+
+/* KALENDER ÜBERSCHRIFT */
+
+.lq-planner-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.lq-planner-header h2 {
+    font: 600 27px "Playfair Display", Georgia, serif;
+}
+
+.lq-planner-nav {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.lq-planner-arrow {
+    width: 35px;
+    height: 35px;
+    border: 1px solid #d5eae3;
+    border-radius: 50%;
+    background: #edf8f4;
+    color: #205c56;
+    font-size: 19px;
+    cursor: pointer;
+}
+
+.lq-planner-arrow:hover {
+    background: #ccece3;
+}
+
+/* WOCHENTAGE */
+
+.lq-planner-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 5px;
+    margin-bottom: 9px;
+}
+
+.lq-planner-weekdays span {
+    text-align: center;
+    font-size: 12px;
+    color: #648e89;
+    font-weight: 600;
+}
+
+/* KALENDERTAGE */
+
+.lq-planner-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 5px;
+}
+
+.lq-planner-day {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    min-width: 0;
+    min-height: 85px;
+    padding: 10px;
+    text-align: left;
+    background: #f7fcfa;
+    color: #205c56;
+    border: 1px solid #e0eee8;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.lq-planner-day:hover {
+    background: #e0f3eb;
+}
+
+.lq-planner-day.selected {
+    background: #d3eee4;
+    border-color: #85c9bb;
+}
+
+.lq-planner-day.today {
+    border: 2px solid #319e92;
+}
+
+.lq-planner-day.outside {
+    opacity: .4;
+}
+
+.lq-planner-number {
+    font: 600 14px "DM Sans", sans-serif;
+}
+
+.lq-planner-dots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.lq-planner-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+/* TERMINE FARBEN */
+
+.lq-planner-event.exam {
+    background: #f8e1e4;
+    color: #995263;
+}
+
+.lq-planner-event.study {
+    background: #d9f1e9;
+    color: #267c72;
+}
+
+.lq-planner-event.homework {
+    background: #e9e5f7;
+    color: #746498;
+}
+
+.lq-planner-event.other {
+    background: #f8efd9;
+    color: #94763b;
+}
+
+.lq-planner-dot.exam {
+    background: #dc92a0;
+}
+
+.lq-planner-dot.study {
+    background: #60b5a2;
+}
+
+.lq-planner-dot.homework {
+    background: #a99bce;
+}
+
+.lq-planner-dot.other {
+    background: #d8be7c;
+}
+
+/* TERMINÜBERSICHT */
+
+.lq-planner-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.lq-planner-sidebar h3,
+.lq-planner-upcoming h3 {
+    font: 600 23px "Playfair Display", Georgia, serif;
+}
+
+.lq-planner-event {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 14px;
+    border-radius: 14px;
+    overflow-wrap: anywhere;
+}
+
+.lq-planner-event strong {
+    font-size: 15px;
+}
+
+.lq-planner-event small {
+    font-size: 12px;
+}
+
+.lq-planner-event p {
+    white-space: pre-wrap;
+    line-height: 1.6;
+}
+
+.lq-planner-event.completed {
+    opacity: .65;
+}
+
+.lq-planner-event.completed strong {
+    text-decoration: line-through;
+}
+
+.lq-planner-upcoming {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* BUTTONS */
+
+.lq-planner-primary,
+.lq-planner-secondary {
+    padding: 11px 16px;
+    border-radius: 25px;
+    font: 600 13px "DM Sans", sans-serif;
+    cursor: pointer;
+}
+
+.lq-planner-primary {
+    background: #319e92;
+    border: none;
+    color: white;
+}
+
+.lq-planner-primary:hover:not(:disabled) {
+    background: #267c72;
+}
+
+.lq-planner-secondary {
+    background: #edf8f4;
+    border: 1px solid #cde7df;
+    color: #205c56;
+}
+
+.lq-planner-secondary:hover:not(:disabled) {
+    background: #d3eee4;
+}
+
+.lq-planner-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#plannerArea button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+/* TERMIN ERSTELLEN */
+
+.lq-planner-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 25px;
+    margin-bottom: 20px;
+    border: 1px solid #d5eae3;
+    border-radius: 22px;
+    background: #f5fbf8;
+}
+
+.lq-planner-form h3 {
+    font: 600 23px "Playfair Display", Georgia, serif;
+}
+
+.lq-planner-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.lq-planner-field input,
+.lq-planner-field select,
+.lq-planner-field textarea {
+    width: 100%;
+    padding: 12px;
+    background: white;
+    border: 1px solid #cde7df;
+    border-radius: 12px;
+    font: 400 14px "DM Sans", sans-serif;
+    color: #205c56;
+}
+
+.lq-planner-field textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+.lq-planner-fields {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(150px, 100%), 1fr)
+    );
+    gap: 12px;
+}
+
+/* HINWEISE */
+
+.lq-planner-empty {
+    padding: 20px;
+    border: 1px dashed #c9e6de;
+    border-radius: 14px;
+    background: #f7fcfa;
+    color: #648e89;
+    text-align: center;
+    font-size: 13px;
+}
+
+.lq-planner-message {
+    margin: 15px 0;
+    font-size: 13px;
+    color: #527c73;
+}
+
+/* HANDY UND TABLET */
+
+@media (max-width: 1000px) {
+
+    .lq-planner-layout {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .lq-planner-calendar,
+    .lq-planner-sidebar,
+    .lq-planner-upcoming,
+    .lq-planner-form {
+        padding: 14px;
+    }
+
+    .lq-planner-day {
+        min-height: 53px;
+        padding: 5px;
+    }
+
+    .lq-planner-header h2 {
+        font-size: 21px;
+    }
+
+}

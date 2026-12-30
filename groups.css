@@ -1,0 +1,683 @@
+/* LEARNIQUE – LERNGRUPPEN */
+
+#groupsArea {
+    margin-top: 20px;
+    color: #205c56;
+    font-family: "DM Sans", sans-serif;
+    min-width: 0;
+}
+
+#groupsArea [hidden] {
+    display: none !important;
+}
+
+#groupsArea h3,
+#groupsArea h4 {
+    color: #205c56;
+    font-family: "Playfair Display", Georgia, serif;
+}
+
+#groupsArea p {
+    color: #648e89;
+    margin: 0;
+}
+
+#groupsArea button,
+#groupsArea input,
+#groupsArea select {
+    font: inherit;
+    box-sizing: border-box;
+}
+
+#groupsArea button {
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+
+#groupsArea button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+#groupsArea :is(button, input, select):focus-visible {
+    outline: 3px solid #319e92;
+    outline-offset: 3px;
+}
+
+
+/* BUTTONS */
+
+#groupsArea .lq-groups-primary,
+#groupsArea .lq-groups-secondary,
+#groupsArea .lq-groups-danger {
+    padding: 10px 16px;
+    border-radius: 24px;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid transparent;
+}
+
+#groupsArea .lq-groups-primary {
+    background: #319e92;
+    color: white;
+}
+
+#groupsArea .lq-groups-primary:hover:not(:disabled) {
+    background: #205c56;
+}
+
+#groupsArea .lq-groups-secondary {
+    background: #ecf7f3;
+    border-color: #cce6df;
+    color: #205c56;
+}
+
+#groupsArea .lq-groups-secondary:hover:not(:disabled) {
+    background: #d7eee7;
+}
+
+#groupsArea .lq-groups-danger {
+    background: #fff3f1;
+    color: #a24949;
+}
+
+#groupsArea .lq-groups-toolbar,
+#groupsArea .lq-groups-actions,
+#groupsArea .lq-group-library-heading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+#groupsArea .lq-groups-toolbar {
+    justify-content: flex-end;
+    margin-bottom: 24px;
+}
+
+
+/* MELDUNGEN */
+
+#groupsArea .lq-groups-message {
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    border: 1px solid #cce6df;
+    border-radius: 14px;
+    background: #edf9f5;
+    color: #205c56;
+    overflow-wrap: anywhere;
+}
+
+
+/* FORMULARE UND EINLADUNGEN */
+
+#groupsArea .lq-groups-form,
+#groupsArea .lq-group-management,
+#groupsArea .lq-group-invites {
+    padding: 20px;
+    border: 1px solid #d5ece6;
+    border-radius: 20px;
+    background: #f7fcfa;
+    margin: 0 0 22px;
+}
+
+#groupsArea .lq-groups-form,
+#groupsArea .lq-group-management {
+    display: grid;
+    gap: 12px;
+}
+
+#groupsArea .lq-group-invites h3,
+#groupsArea .lq-groups-form h3,
+#groupsArea .lq-group-management h4 {
+    margin: 0 0 8px;
+    font-size: 21px;
+}
+
+#groupsArea .lq-groups-field {
+    display: grid;
+    gap: 7px;
+    color: #205c56;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#groupsArea input,
+#groupsArea select {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid #cce6df;
+    border-radius: 12px;
+    background: white;
+    color: #205c56;
+}
+
+
+/* KREATIVE LERNGRUPPEN-ORDNER */
+
+#groupsArea .lq-group-folders {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+    gap: 24px 16px;
+    margin: 32px 0 24px;
+}
+
+#groupsArea .lq-group-folder {
+    position: relative;
+    min-width: 0;
+    text-align: left;
+    padding: 22px 35px 20px 19px;
+
+    border: 1px solid #cce6df;
+    border-radius: 4px 18px 18px 18px;
+
+    background: linear-gradient(
+        125deg,
+        #ddf5f1,
+        #edf9f5
+    );
+
+    color: #205c56;
+
+    box-shadow: 0 5px 13px #205c5609;
+
+    transition:
+        transform .18s,
+        background .18s;
+}
+
+#groupsArea .lq-group-folder::before {
+    content: "";
+    position: absolute;
+
+    top: -12px;
+    left: -1px;
+
+    width: 65px;
+    height: 13px;
+
+    border: 1px solid #cce6df;
+    border-bottom: 0;
+
+    border-radius: 9px 13px 0 0;
+
+    background: #ddf5f1;
+}
+
+#groupsArea .lq-group-folder::after {
+    content: "↗";
+    position: absolute;
+
+    right: 15px;
+    top: 16px;
+
+    color: #319e92;
+    font-size: 17px;
+}
+
+#groupsArea .lq-group-folder.active {
+    background: linear-gradient(
+        125deg,
+        #a8e6df,
+        #ccece3
+    );
+
+    border-color: #9bd3c8;
+}
+
+#groupsArea .lq-group-folder.active::before {
+    background: #a8e6df;
+    border-color: #9bd3c8;
+}
+
+#groupsArea .lq-group-folder:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+
+#groupsArea .lq-group-folder strong {
+    display: block;
+
+    font: 600 21px
+        "Playfair Display", Georgia, serif;
+
+    margin-bottom: 8px;
+
+    overflow-wrap: anywhere;
+}
+
+#groupsArea .lq-group-folder small {
+    color: #427c71;
+    font-size: 12px;
+}
+
+
+/* AUSGEWÄHLTE LERNGRUPPE */
+
+#groupsArea .lq-group-workspace {
+    border: 1px solid #d5ece6;
+    border-radius: 23px;
+    overflow: hidden;
+    background: white;
+    min-width: 0;
+}
+
+#groupsArea .lq-group-hero {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 20px;
+    padding: 26px;
+
+    background: linear-gradient(
+        125deg,
+        #ccece3,
+        #edf9f5
+    );
+}
+
+#groupsArea .lq-group-hero-copy {
+    min-width: 0;
+    flex: 1;
+}
+
+#groupsArea .lq-group-hero h3 {
+    font-size: clamp(24px, 3vw, 33px);
+
+    line-height: 1.2;
+    margin: 0 0 8px;
+
+    overflow-wrap: anywhere;
+}
+
+#groupsArea .lq-group-hero p {
+    font-size: 13px;
+}
+
+#groupsArea .lq-group-hero-side {
+    display: grid;
+    justify-items: end;
+    gap: 10px;
+}
+
+
+/* MITGLIEDER-AVATARE */
+
+#groupsArea .lq-group-avatars {
+    display: flex;
+    padding-left: 6px;
+    flex-wrap: wrap;
+}
+
+#groupsArea .lq-group-avatar {
+    display: grid;
+    place-items: center;
+
+    flex: 0 0 34px;
+
+    width: 34px;
+    height: 34px;
+
+    border-radius: 50%;
+    border: 2px solid #f7fcfa;
+
+    background: #a8e6df;
+    color: #205c56;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+#groupsArea .lq-group-avatars .lq-group-avatar {
+    margin-left: -6px;
+}
+
+#groupsArea .lq-group-avatar:nth-child(3n+2) {
+    background: #ddf5f1;
+}
+
+#groupsArea .lq-group-avatar:nth-child(3n+3) {
+    background: #a3d8cc;
+}
+
+
+/* GRUPPENVERWALTUNG */
+
+#groupsArea .lq-group-body {
+    padding: 23px;
+    min-width: 0;
+}
+
+#groupsArea .lq-group-management {
+    margin-bottom: 23px;
+}
+
+#groupsArea .lq-group-person {
+    display: flex;
+
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    border-bottom: 1px solid #d5ece6;
+
+    padding: 12px 0;
+}
+
+#groupsArea .lq-group-person:last-child {
+    border-bottom: 0;
+}
+
+#groupsArea .lq-group-person-info {
+    flex: 1 1 100px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+#groupsArea .lq-group-person-info strong {
+    display: block;
+    font-size: 14px;
+}
+
+#groupsArea .lq-group-person-info small {
+    display: block;
+    font-size: 12px;
+    color: #648e89;
+    margin-top: 3px;
+}
+
+
+/* GEMEINSAME BIBLIOTHEK */
+
+#groupsArea .lq-group-library-heading {
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+#groupsArea .lq-group-library-heading h4 {
+    font-size: 23px;
+    margin: 0;
+}
+
+#groupsArea .lq-group-filters {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+#groupsArea .lq-group-filter {
+    border: 0;
+    border-radius: 24px;
+
+    color: #205c56;
+    background: #ecf7f3;
+
+    padding: 8px 13px;
+    font-size: 12px;
+}
+
+#groupsArea .lq-group-filter.active {
+    color: white;
+    background: #319e92;
+}
+
+
+/* LEERER BEREICH */
+
+#groupsArea .lq-group-empty {
+    padding: 28px 20px;
+    text-align: center;
+
+    background: #f7fcfa;
+
+    border: 1px dashed #c9e6de;
+    border-radius: 18px;
+}
+
+#groupsArea .lq-group-empty p {
+    font-size: 13px;
+}
+
+#groupsArea .lq-group-empty .lq-group-material-art {
+    width: 145px;
+    margin: 0 auto 15px;
+}
+
+
+/* GETEILTE LERNMATERIALIEN */
+
+#groupsArea .lq-group-material-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(175px, 100%), 1fr));
+
+    gap: 15px;
+}
+
+#groupsArea .lq-group-material-card {
+    border: 1px solid #d5ece6;
+    border-radius: 17px;
+
+    overflow: hidden;
+    min-width: 0;
+
+    background: white;
+}
+
+#groupsArea .lq-group-material-art {
+    position: relative;
+
+    display: grid;
+    place-items: center;
+
+    height: 135px;
+
+    border-radius: 0;
+    overflow: hidden;
+
+    background: linear-gradient(
+        135deg,
+        #ddf5f1,
+        #ccece3
+    );
+}
+
+#groupsArea .lq-group-material-art.summary {
+    background: #edf9f5;
+}
+
+#groupsArea .lq-group-material-art.quiz {
+    background: #ccece3;
+}
+
+
+/* KREATIVE KARTEIKARTEN-ILLUSTRATION */
+
+#groupsArea .lq-group-sheet {
+    position: absolute;
+
+    width: min(72%, 105px);
+    height: 79px;
+
+    border: 1px solid #c3ded5;
+    border-radius: 9px;
+
+    background: white;
+
+    box-shadow: 0 5px 12px #205c5615;
+
+    padding: 12px;
+}
+
+#groupsArea .lq-group-sheet.back {
+    background: #a3d8cc;
+    transform: rotate(-12deg);
+}
+
+#groupsArea .lq-group-sheet.middle {
+    background: #ddf5f1;
+    transform: rotate(10deg);
+}
+
+#groupsArea .lq-group-sheet.front {
+    transform: rotate(-3deg);
+}
+
+
+/* LERNZETTEL MIT WASHI-TAPE */
+
+#groupsArea .lq-group-material-art.summary .lq-group-sheet {
+    height: 105px;
+    border-radius: 4px;
+    transform: rotate(5deg);
+}
+
+#groupsArea .lq-group-material-art.summary .lq-group-sheet::before {
+    content: "";
+
+    position: absolute;
+
+    top: -6px;
+    left: calc(50% - 19px);
+
+    width: 38px;
+    height: 13px;
+
+    background: #9bd7c5b0;
+
+    transform: rotate(-10deg);
+}
+
+#groupsArea .lq-group-sheet-title {
+    font: italic 600 14px Georgia, serif;
+    color: #319e92;
+    display: block;
+}
+
+#groupsArea .lq-group-sheet-line {
+    display: block;
+
+    height: 4px;
+
+    border-radius: 5px;
+    background: #cce6df;
+
+    margin-top: 7px;
+}
+
+#groupsArea .lq-group-sheet-line.short {
+    width: 60%;
+}
+
+#groupsArea .lq-group-sparkle {
+    position: absolute;
+
+    color: #319e92;
+
+    top: 8px;
+    right: 12px;
+
+    font-size: 22px;
+}
+
+
+/* QUIZ-ILLUSTRATION */
+
+#groupsArea .lq-group-quiz-option {
+    display: block;
+
+    border: 1px solid #d5ece6;
+    border-radius: 4px;
+
+    padding: 2px 6px;
+    margin-top: 4px;
+
+    color: #648e89;
+
+    font-size: 10px;
+}
+
+#groupsArea .lq-group-quiz-option.correct {
+    color: #319e92;
+    background: #ddf5f1;
+    border-color: #a8e6df;
+}
+
+#groupsArea .lq-group-material-content {
+    padding: 15px;
+    overflow-wrap: anywhere;
+}
+
+#groupsArea .lq-group-material-content h4 {
+    margin: 0 0 8px;
+    font-size: 18px;
+}
+
+#groupsArea .lq-group-material-content p {
+    font-size: 12px;
+}
+
+
+/* GRUPPENEINSTELLUNGEN */
+
+#groupsArea .lq-group-footer {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    border-top: 1px solid #d5ece6;
+
+    padding-top: 15px;
+    margin-top: 20px;
+}
+
+
+/* HANDY-ANSICHT */
+
+@media (max-width: 600px) {
+
+    #groupsArea .lq-group-hero {
+        padding: 20px 15px;
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    #groupsArea .lq-group-hero-side {
+        justify-items: start;
+        max-width: 100%;
+    }
+
+    #groupsArea .lq-group-body {
+        padding: 15px;
+    }
+
+    #groupsArea .lq-group-folder {
+        padding: 18px 33px 16px 15px;
+    }
+
+    #groupsArea .lq-group-library-heading h4 {
+        font-size: 20px;
+    }
+
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    #groupsArea .lq-group-folder {
+        transition: none;
+    }
+
+    #groupsArea .lq-group-folder:hover {
+        transform: none;
+    }
+
+}

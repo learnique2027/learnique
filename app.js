@@ -68,8 +68,8 @@ const pages = {
     quiz: ["Quiz", "Hier wird die Quiz-Funktion entstehen."],
     planner: ["Lernplan", "Der vollständige Lernplan mit eigenen Terminen wird später ergänzt. Deine aktuelle Woche und Aufgaben findest du bereits in der Übersicht."],
     methods: ["Lernmethoden", "Hier werden Lernmethoden nach Kategorien und Fächern erklärt."],
-    friends: ["Freunde", "Freundschaftsanfragen und sichere Benutzerprofile werden später eingerichtet."],
-    groups: ["Lerngruppen", "Private Lerngruppen und das Teilen von Lernmaterialien folgen später."],
+    friends: ["Freunde", ""],
+     groups: ["Lerngruppen", ""],
     profile: ["Mein Profil", "Deine aktuellen Kontodaten."]
 };
 
@@ -1516,5 +1516,38 @@ Promise.all([
 }).catch(error => {
 
     console.error("Learnique KI:", error.message);
+
+});
+// LERNPLAN VERBINDEN
+
+import("./planner.js").then(({ initPlanner }) => {
+
+    initPlanner(() => currentUser);
+
+}).catch(error => {
+
+    console.error("Learnique Lernplan:", error.message);
+
+});
+// FREUNDESBEREICH VERBINDEN
+
+import("./friends.js").then(({ initFriends }) => {
+
+    initFriends(() => currentUser);
+
+}).catch(error => {
+
+    console.error("Learnique Freunde:", error.message);
+
+});
+// LERNGRUPPEN VERBINDEN
+
+import("./groups.js").then(({ initGroups }) => {
+
+    initGroups(() => currentUser);
+
+}).catch(error => {
+
+    console.error("Learnique Lerngruppen:", error.message);
 
 });

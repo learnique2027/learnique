@@ -1,0 +1,408 @@
+/* LEARNIQUE – FREUNDE */
+
+#friendsArea {
+    margin-top: 20px;
+    color: #205c56;
+}
+
+#subpage:has(#friendsArea:not([hidden])) #subpageDescription {
+    display: none;
+}
+
+/* FREUNDE HINZUFÜGEN */
+
+.lq-friends-hero {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 30px;
+    background: linear-gradient(125deg, #ccece3, #eff9f5);
+    border: 1px solid #d5ece6;
+    border-radius: 25px;
+}
+
+.lq-friends-hero-copy {
+    flex: 1;
+    min-width: 0;
+}
+
+.lq-friends-hero h2 {
+    margin-bottom: 15px;
+    font: 600 27px "Playfair Display", Georgia, serif;
+}
+
+.lq-friends-search {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* KLEINE PROFIL-ILLUSTRATION */
+
+.lq-friends-art {
+    position: relative;
+    width: 140px;
+    height: 125px;
+    flex-shrink: 0;
+}
+
+.lq-friends-art-card {
+    position: absolute;
+    top: 15px;
+    left: 10px;
+    display: grid;
+    place-items: center;
+    width: 68px;
+    height: 88px;
+    background: white;
+    color: #319e92;
+    border-radius: 16px;
+    transform: rotate(-12deg);
+    box-shadow: 0 7px 17px #205c5615;
+}
+
+.lq-friends-art-card.second {
+    left: 65px;
+    top: 26px;
+    background: #b7e0d3;
+    transform: rotate(12deg);
+}
+
+.lq-friends-art-person {
+    position: relative;
+    width: 35px;
+    height: 42px;
+}
+
+.lq-friends-art-person::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 10px;
+    width: 15px;
+    height: 15px;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+}
+
+.lq-friends-art-person::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 2px;
+    width: 31px;
+    height: 20px;
+    border: 2px solid currentColor;
+    border-radius: 20px 20px 8px 8px;
+}
+
+.lq-friends-sparkle {
+    position: absolute;
+    top: 0;
+    right: 3px;
+    font-size: 27px;
+    color: #319e92;
+}
+
+/* EINGABEFELDER */
+
+.lq-friends-search input,
+.lq-friends-field input,
+.lq-friends-field textarea,
+.lq-friends-field select {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    padding: 13px;
+    background: white;
+    color: #205c56;
+    border: 1px solid #cde7df;
+    border-radius: 12px;
+    font: 400 14px "DM Sans", sans-serif;
+}
+
+.lq-friends-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #205c56;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* BUTTONS */
+
+.lq-friends-primary,
+.lq-friends-secondary,
+.lq-friends-danger {
+    padding: 11px 17px;
+    border-radius: 25px;
+    font: 600 13px "DM Sans", sans-serif;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.lq-friends-primary {
+    background: #319e92;
+    color: white;
+    border: none;
+}
+
+.lq-friends-primary:hover:not(:disabled) {
+    background: #267c72;
+}
+
+.lq-friends-secondary {
+    background: #edf8f4;
+    color: #205c56;
+    border: 1px solid #d5eae3;
+}
+
+.lq-friends-secondary:hover:not(:disabled) {
+    background: #d3eee4;
+}
+
+.lq-friends-danger {
+    color: #a24949;
+    background: transparent;
+    border: none;
+}
+
+.lq-friends-danger:hover:not(:disabled) {
+    background: #fff0ef;
+}
+
+#friendsArea button:disabled {
+    cursor: not-allowed;
+    opacity: .5;
+}
+
+/* NAVIGATION */
+
+.lq-friends-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 24px 0;
+}
+
+.lq-friends-tab {
+    flex: 1;
+    padding: 13px 15px;
+    background: #eaf6f0;
+    border: 1px solid #d5eae3;
+    border-radius: 25px;
+    color: #205c56;
+    font: 600 13px "DM Sans", sans-serif;
+    cursor: pointer;
+}
+
+.lq-friends-tab.active {
+    color: white;
+    background: #319e92;
+    border-color: #319e92;
+}
+
+/* PROFILKARTEN */
+
+.lq-friends-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(210px, 100%), 1fr)
+    );
+    gap: 16px;
+}
+
+.lq-friend-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 24px 16px;
+    text-align: center;
+    border: 1px solid #dcece7;
+    border-radius: 23px;
+    background: white;
+    overflow-wrap: anywhere;
+    transition: .2s;
+}
+
+.lq-friend-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px #205c5610;
+}
+
+.lq-friend-card h3 {
+    font: 600 19px "DM Sans", sans-serif;
+    color: #205c56;
+    max-width: 100%;
+}
+
+.lq-friend-avatar {
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    border: 4px solid #eef8f3;
+    border-radius: 50%;
+    color: #319e92;
+    background: #d3eee4;
+    font: 600 29px "Playfair Display", Georgia, serif;
+}
+
+.lq-friend-card:nth-child(even) .lq-friend-avatar {
+    background: #e4f3eb;
+    color: #267c72;
+}
+
+.lq-friends-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+}
+
+/* FREUNDSCHAFTSANFRAGEN */
+
+.lq-friend-request {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 13px;
+    padding: 17px;
+    background: white;
+    border: 1px solid #d5eae3;
+    border-radius: 17px;
+    overflow-wrap: anywhere;
+}
+
+.lq-friend-request .lq-friend-avatar {
+    width: 48px;
+    height: 48px;
+    font-size: 21px;
+}
+
+.lq-friend-request-info {
+    flex: 1;
+    min-width: 120px;
+}
+
+.lq-friend-request-info small {
+    color: #648e89;
+}
+
+.lq-friends-requests {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* EIGENES PROFIL */
+
+.lq-friends-profile {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    margin-bottom: 20px;
+    padding: 20px;
+    background: white;
+    border: 1px solid #d5eae3;
+    border-radius: 19px;
+}
+
+.lq-friends-profile h3 {
+    font: 600 21px "Playfair Display", Georgia, serif;
+}
+
+/* LERNGRUPPEN */
+
+.lq-friends-groups {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 22px;
+    margin-top: 24px;
+    background: linear-gradient(125deg, #d3eee4, #eff9f5);
+    border: 1px solid #d5eae3;
+    border-radius: 22px;
+}
+
+.lq-friends-groups-icon {
+    display: grid;
+    place-items: center;
+    width: 55px;
+    height: 55px;
+    background: #ffffff;
+    color: #319e92;
+    border-radius: 15px;
+    font-size: 27px;
+    flex-shrink: 0;
+}
+
+.lq-friends-groups-copy {
+    flex: 1;
+}
+
+.lq-friends-groups h3 {
+    font: 600 21px "Playfair Display", Georgia, serif;
+}
+
+.lq-friends-groups p {
+    color: #527c73;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+/* LEERE BEREICHE */
+
+.lq-friends-empty {
+    padding: 34px 20px;
+    border: 1px dashed #c9e6de;
+    border-radius: 18px;
+    background: #f7fcfa;
+    text-align: center;
+    color: #648e89;
+    line-height: 1.7;
+}
+
+.lq-friends-message {
+    padding: 10px 0;
+    color: #527c73;
+    font-size: 13px;
+}
+
+/* HANDYANSICHT */
+
+@media (max-width: 600px) {
+
+    .lq-friends-hero {
+        padding: 18px;
+        gap: 8px;
+    }
+
+    .lq-friends-hero h2 {
+        font-size: 21px;
+    }
+
+    .lq-friends-art {
+        width: 95px;
+        transform: scale(.7);
+        transform-origin: left center;
+    }
+
+    .lq-friends-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .lq-friends-groups {
+        flex-wrap: wrap;
+    }
+
+}
