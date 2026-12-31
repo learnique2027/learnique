@@ -286,11 +286,11 @@ const quizzes = createQuizTools({
 
         isCards
 
-            ? "Erstelle eigene Karteikarten oder generiere sie später mithilfe der Lern-KI."
+          ? "Erstelle eigene Karteikarten oder generiere sie mithilfe der Lern-KI."
 
             : isSummaries
 
-                ? "Schreibe eigene Lernzettel oder lasse deine Lernunterlagen später von der KI zusammenfassen."
+              ? "Schreibe eigene Lernzettel oder lasse deine Lernunterlagen von der KI zusammenfassen."
 
                 : isQuiz
 
@@ -356,18 +356,47 @@ const quizzes = createQuizTools({
 
     // KI
 
-    if (!isLibrary) {
+   if (!isLibrary) {
 
-        const ai = button(
-            "✦ Mit KI erstellen · bald",
-            "lq-material-secondary"
-        );
+    const ai = button(
+        "✦ Mit KI erstellen",
+        "lq-material-secondary",
 
-        ai.disabled = true;
+        () => {
 
-        actions.append(ai);
+            const target = isCards
+                ? "flashcards"
+                : isSummaries
+                    ? "summary"
+                    : "quiz";
 
-    }
+            const nav = document.querySelector(
+                '.workspace-nav[data-page="ai"]'
+            );
+
+            if (!nav) return;
+
+            nav.click();
+
+            document.dispatchEvent(
+
+                new CustomEvent("learnique:ai-mode", {
+
+                    detail: {
+                        mode: target,
+                        userId: account
+                    }
+
+                })
+
+            );
+
+        }
+    );
+
+    actions.append(ai);
+
+}
 
     copy.append(actions);
 
@@ -1220,7 +1249,13 @@ const quizzes = createQuizTools({
 
         let learned = 0;
 
-        let flipped = false;
+       let flipped = false;
+
+const gardenUserId = account;
+const gardenView = view;
+const gardenRunId = crypto.randomUUID();
+
+let gardenCounted = false;
 
         function draw() {
 
@@ -1275,7 +1310,26 @@ const quizzes = createQuizTools({
 
             panel.append(progress);
 
-            if (!queue.length) {
+          if (!queue.length) {
+
+    if (
+        cards.length > 0 &&
+        learned === cards.length &&
+        !gardenCounted &&
+        current(gardenView, gardenUserId)
+    ) {
+
+        gardenCounted = true;
+
+        document.dispatchEvent(
+            new CustomEvent("learnique-learning-completed", {
+                detail: {
+                    userId: gardenUserId,
+                    id: gardenRunId
+                }
+            })
+        );
+    }
 
                 panel.append(
 
@@ -2218,7 +2272,54 @@ const quizzes = createQuizTools({
 
         paper.append(body);
 
-        root.append(top, paper);
+       root.append(top, paper);
+
+const gardenUserId = account;
+const gardenView = view;
+const gardenRunId = crypto.randomUUID();
+
+let gardenCounted = false;
+
+const learnedBtn = button(
+    "✓ Als gelernt markieren",
+    "lq-material-primary",
+    () => {
+
+        if (
+            gardenCounted ||
+            !current(gardenView, gardenUserId) ||
+            root.hidden
+        ) return;
+
+        gardenCounted = true;
+
+        learnedBtn.disabled = true;
+
+        learnedBtn.textContent =
+            "✓ Lerneinheit abgeschlossen";
+
+        document.dispatchEvent(
+            new CustomEvent("learnique-learning-completed", {
+                detail: {
+                    userId: gardenUserId,
+                    id: gardenRunId
+                }
+            })
+        );
+
+    }
+);
+
+learnedBtn.disabled = !summaryText(material).trim();
+
+const gardenActions = el(
+    "div",
+    "lq-material-actions"
+);
+
+gardenActions.append(learnedBtn);
+
+root.append(gardenActions);
 
     }
 

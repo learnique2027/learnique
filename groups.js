@@ -1,4 +1,5 @@
 import { supabase } from "./supabase.js";
+import { mountGroupLibrary } from "./groups-library.js";
 
 export function initGroups(getUser) {
 
@@ -865,26 +866,21 @@ export function initGroups(getUser) {
 
         // GEMEINSAME BIBLIOTHEK
 
-        const heading = el("div", "lq-group-library-heading");
+mountGroupLibrary(
 
-        heading.append(
-            el("h4", "", "Gemeinsame Bibliothek")
-        );
+    body,
 
-        body.append(heading);
+    group,
 
-        const empty = el("div", "lq-group-empty");
+    ctx.userId,
 
-        empty.append(
+    () => valid(ctx) &&
+        !root.hidden &&
+        ctx.selected === group.id,
 
-            illustration(),
+    ctx.busy || ctx.loading
 
-            el("p", "",
-                "Das Teilen von Lernmaterialien wird im nächsten Schritt verbunden.")
-
-        );
-
-        body.append(empty);
+);
 
 
         // GRUPPE VERLASSEN ODER LÖSCHEN

@@ -256,8 +256,7 @@ function renderWeek() {
 
     });
 
-    $("selectedDateLabel").textContent =
-        dateFormat.format(selectedDate) + " · Terminplanung folgt.";
+    void loadWeekAppointments();
 }
 
 function moveWeek(delta) {
@@ -297,7 +296,7 @@ function legacyKey(ctx) {
 }
 
 function pendingKey(ctx) {
-    return "learnique.pending-focus.v2." + ctx.userId;
+    return "learnique.pending-learning.v1." + ctx.userId;
 }
 
 function notice(message, retry = false) {
@@ -615,25 +614,13 @@ async function fetchTasks(ctx) {
 
 async function fetchFocusCount(ctx) {
 
-    const result = checked(
-
-        await cloud.from(FOCUS)
-
-            .select("id", {
-                count: "exact",
-                head: true
-            })
-
-            .eq("user_id", ctx.userId)
-
-    );
+    const result = checked(await cloud.from(FOCUS)
+        .select("id", { count: "exact", head: true })
+        .eq("user_id", ctx.userId)
+        .eq("activity_kind", "learning"));
 
     if (typeof result.count !== "number") {
-
-        throw new Error(
-            "Fokuseinheiten konnten nicht gezählt werden."
-        );
-
+        throw new Error("Lerneinheiten konnten nicht gezählt werden.");
     }
 
     return result.count;
@@ -1012,7 +999,6 @@ $("taskForm").addEventListener("submit", event => {
 });
 
 // FOKUSEINHEITEN SPEICHERN
-
 async function uploadPending(ctx) {
 
     const ids = [...ctx.pending];
@@ -1023,23 +1009,20 @@ async function uploadPending(ctx) {
 
         const batch = ids.slice(i, i + 100);
 
-        checked(
+        checked(await cloud.from(FOCUS).upsert(
 
-            await cloud.from(FOCUS).upsert(
+            batch.map(id => ({
+                id,
+                user_id: ctx.userId,
+                activity_kind: "learning"
+            })),
 
-                batch.map(id => ({
-                    id,
-                    user_id: ctx.userId
-                })),
+            {
+                onConflict: "id",
+                ignoreDuplicates: true
+            }
 
-                {
-                    onConflict: "id",
-                    ignoreDuplicates: true
-                }
-
-            )
-
-        );
+        ));
 
         if (!isCurrent(ctx)) return;
 
@@ -1048,7 +1031,6 @@ async function uploadPending(ctx) {
         );
 
         savePending(ctx);
-
     }
 }
 
@@ -1065,21 +1047,22 @@ async function syncFocus(ctx) {
 
     try {
 
-        await uploadPending(ctx);
+        do {
 
-        if (!isCurrent(ctx)) return;
+            await uploadPending(ctx);
 
-        const count = await fetchFocusCount(ctx);
+            if (!isCurrent(ctx)) return;
 
-        if (isCurrent(ctx)) {
+            const count = await fetchFocusCount(ctx);
+
+            if (!isCurrent(ctx)) return;
 
             state.sessions = count;
 
             renderGarden();
-
             syncStatus(ctx);
 
-        }
+        } while (isCurrent(ctx) && ctx.pending.length);
 
     } catch (error) {
 
@@ -1091,30 +1074,39 @@ async function syncFocus(ctx) {
 
     } finally {
 
-        if (isCurrent(ctx)) {
-
-            ctx.focusBusy = false;
-
-        }
+        ctx.focusBusy = false;
 
     }
 }
 
-function recordFocusCompletion() {
+document.addEventListener(
+    "learnique-learning-completed",
+    event => {
 
-    const ctx = workspace;
+        const ctx = workspace;
+        const userId = event.detail?.userId;
+        const id = event.detail?.id;
 
-    if (!ctx || !isCurrent(ctx)) return;
+        if (
+            !ctx ||
+            !isCurrent(ctx) ||
+            userId !== ctx.userId ||
+            typeof id !== "string" ||
+            !UUID.test(id)
+        ) return;
 
-    ctx.pending.push(newId());
+        if (!ctx.pending.includes(id)) {
 
-    savePending(ctx);
+            ctx.pending.push(id);
+            savePending(ctx);
 
-    syncStatus(ctx);
+        }
 
-    void syncFocus(ctx);
+        syncStatus(ctx);
+        void syncFocus(ctx);
 
-}
+    }
+);
 
 // FOCUS SPACE – POMODORO TIMER
 
@@ -1209,7 +1201,7 @@ function updateTimer() {
 
             finished = true;
 
-            recordFocusCompletion();
+         
 
         }
 
@@ -1551,3 +1543,129 @@ import("./groups.js").then(({ initGroups }) => {
     console.error("Learnique Lerngruppen:", error.message);
 
 });
+// TERMINE IN „MEINE WOCHE“
+
+async function loadWeekAppointments() {
+
+    const label = document.getElementById("selectedDateLabel");
+    const userId = currentUser?.id;
+
+    const request = (loadWeekAppointments.request || 0) + 1;
+    loadWeekAppointments.request = request;
+
+    label.style.whiteSpace = "pre-line";
+    label.style.overflowWrap = "anywhere";
+
+    if (!userId || document.getElementById("dashboard").hidden) {
+        label.textContent = "";
+        return;
+    }
+
+    const date = new Date(selectedDate);
+
+    const key = date.getFullYear() + "-" +
+        String(date.getMonth() + 1).padStart(2, "0") + "-" +
+        String(date.getDate()).padStart(2, "0");
+
+    const heading = dateFormat.format(date);
+
+    const isCurrent = () =>
+        request === loadWeekAppointments.request &&
+        currentUser?.id === userId &&
+        dateKey(selectedDate) === dateKey(date) &&
+        !document.getElementById("dashboard").hidden;
+
+    label.textContent = heading + " · Termine werden geladen …";
+
+    try {
+
+        await new Promise(resolve => setTimeout(resolve, 0));
+
+        const { supabase } = await import("./supabase.js");
+
+        if (!isCurrent()) return;
+
+        const events = [];
+
+        for (let start = 0; ; start += 200) {
+
+            const { data, error } = await supabase
+                .from("learnique_planner_events")
+                .select("title,subject,event_time,completed")
+                .eq("user_id", userId)
+                .eq("event_date", key)
+                .order("event_time", {
+                    ascending: true,
+                    nullsFirst: false
+                })
+                .order("id", { ascending: true })
+                .range(start, start + 199);
+
+            if (!isCurrent()) return;
+
+            if (error) throw error;
+
+            events.push(...(data || []));
+
+            if (!data || data.length < 200) break;
+        }
+
+        if (!events.length) {
+
+            label.textContent =
+                heading + " · Keine Termine geplant.";
+
+            return;
+        }
+
+        const lines = events.map(event =>
+            (event.completed ? "✓ " : "• ") +
+            (event.event_time
+                ? event.event_time.slice(0, 5) + " Uhr – "
+                : "") +
+            event.title +
+            (event.subject ? " · " + event.subject : "")
+        );
+
+        label.textContent = heading + "\n" + lines.join("\n");
+
+    } catch (error) {
+
+        if (!isCurrent()) return;
+
+        console.error(
+            "Learnique Wochenübersicht:",
+            error.message
+        );
+
+        label.textContent =
+            heading + " · Termine konnten nicht geladen werden.";
+    }
+}
+
+const weekAppointmentsObserver = new MutationObserver(() => {
+
+    if (
+        document.getElementById("dashboard").hidden ||
+        !document.getElementById("overviewPage").hidden
+    ) {
+        void loadWeekAppointments();
+    }
+
+});
+
+weekAppointmentsObserver.observe(
+    document.getElementById("overviewPage"),
+    {
+        attributes: true,
+        attributeFilter: ["hidden"]
+    }
+);
+
+weekAppointmentsObserver.observe(
+    document.getElementById("dashboard"),
+    {
+        attributes: true,
+        attributeFilter: ["hidden"]
+    }
+);

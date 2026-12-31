@@ -5,12 +5,34 @@ const TABLE = "learnique_materials";
 export function createQuizTools(api) {
 
     const {
-        root, el, button, editorField, scope,
-        current, getAccount, beginView,
-        showList, loadMaterials
+        root, el, button, editorField, scope, current,
+        getAccount, beginView, showList, loadMaterials
     } = api;
 
-    // GESPEICHERTE FRAGEN
+
+    // RICHTIGE ANTWORTEN LADEN
+
+    function correctIndices(question) {
+
+        const values = Array.isArray(question?.correct_indices)
+            ? question.correct_indices
+            : [question?.correct];
+
+        if (
+            !Array.isArray(question?.choices) ||
+            !values.length ||
+            values.some(i =>
+                !Number.isInteger(i) ||
+                i < 0 ||
+                i >= question.choices.length
+            )
+        ) {
+            return [];
+        }
+
+        return [...new Set(values)].sort((a, b) => a - b);
+    }
+
 
     function questionsOf(material) {
 
@@ -20,15 +42,16 @@ export function createQuizTools(api) {
 
         return questions.filter(q => {
 
-            if (typeof q?.question !== "string") return false;
+            if (typeof q?.question !== "string") {
+                return false;
+            }
 
             if (q.type === "multiple") {
+
                 return Array.isArray(q.choices) &&
                     q.choices.length >= 2 &&
                     q.choices.every(c => typeof c === "string") &&
-                    Number.isInteger(q.correct) &&
-                    q.correct >= 0 &&
-                    q.correct < q.choices.length;
+                    correctIndices(q).length > 0;
             }
 
             if (q.type === "boolean") {
@@ -39,10 +62,8 @@ export function createQuizTools(api) {
                 typeof q.answer === "string";
 
         });
-
     }
 
-    // AUSWAHLFELDER
 
     function selectField(parent, labelText, options, value) {
 
@@ -55,19 +76,21 @@ export function createQuizTools(api) {
         options.forEach(([key, text]) => {
 
             const option = el("option", "", text);
-            option.value = key;
-            select.append(option);
 
+            option.value = key;
+
+            select.append(option);
         });
 
         select.value = value;
 
         label.append(select);
+
         parent.append(label);
 
         return select;
-
     }
+
 
     // QUIZ ERSTELLEN UND BEARBEITEN
 
@@ -76,7 +99,9 @@ export function createQuizTools(api) {
         if (!scope() || root.hidden) return;
 
         const token = beginView("editor");
+
         const user = getAccount();
+
         const id = material?.id || crypto.randomUUID();
 
         root.replaceChildren();
@@ -86,20 +111,23 @@ export function createQuizTools(api) {
             "lq-material-editor lq-quiz-editor"
         );
 
-        const header = el("div", "lq-material-editor-top");
+        const header = el(
+            "div",
+            "lq-material-editor-top"
+        );
 
         header.append(
 
             el("h3", "",
-                material ? "Quiz bearbeiten" : "Neues Quiz"
-            ),
+                material
+                    ? "Quiz bearbeiten"
+                    : "Neues Quiz"),
 
             button(
                 "Abbrechen",
                 "lq-material-secondary",
                 showList
             )
-
         );
 
         form.append(header);
@@ -124,7 +152,6 @@ export function createQuizTools(api) {
 
         let rows = [];
 
-        // NEUE FRAGE
 
         function addQuestion(original = null) {
 
@@ -142,6 +169,7 @@ export function createQuizTools(api) {
             const remove = button(
 
                 "Entfernen",
+
                 "lq-material-delete",
 
                 () => {
@@ -153,13 +181,13 @@ export function createQuizTools(api) {
                     );
 
                     card.remove();
+
                     updateNumbers();
-
                 }
-
             );
 
             top.append(label, remove);
+
             card.append(top);
 
             const type = selectField(
@@ -175,12 +203,13 @@ export function createQuizTools(api) {
                 ],
 
                 original?.type || "multiple"
-
             );
 
             const prompt = editorField(
+
                 card, "Frage", "textarea",
                 original?.question, 2000, true
+
             );
 
             const answers = el("div", "lq-quiz-answers");
@@ -188,62 +217,67 @@ export function createQuizTools(api) {
             card.append(answers);
 
             const explanation = editorField(
+
                 card, "Erklärung (optional)", "textarea",
                 original?.explanation, 3000, false
+
             );
 
             let fields;
 
-            // ANTWORTEN JE NACH FRAGETYP
+
+            // ANTWORTMÖGLICHKEITEN
 
             function renderAnswers(saved = null) {
 
                 answers.replaceChildren();
 
-                // MULTIPLE CHOICE
-
                 if (type.value === "multiple") {
 
                     answers.append(
 
-                        el(
-                            "p",
-                            "lq-quiz-hint",
-                            "Gib 2–4 unterschiedliche Antworten ein und markiere die richtige Antwort."
-                        )
+                        el("p", "lq-quiz-hint",
+                            "Gib 2–4 unterschiedliche Antworten ein. Markiere alle richtigen Antworten.")
 
                     );
 
                     const inputs = [];
-                    const radio = [];
 
-                    const name = "correct-" +
-                        crypto.randomUUID();
+                    const checks = [];
+
+                    const marked = saved
+                        ? correctIndices(saved)
+                        : [0];
+
 
                     for (let i = 0; i < 4; i++) {
 
                         const row = el(
-                            "div",
-                            "lq-quiz-choice-editor"
+                            "div", "lq-quiz-choice-editor"
                         );
 
                         const check = el("input", "");
 
-                        check.type = "radio";
-                        check.name = name;
-                        check.checked =
-                            (saved?.correct ?? 0) === i;
+                        check.type = "checkbox";
+
+                        check.checked = marked.includes(i);
 
                         check.setAttribute(
+
                             "aria-label",
+
                             "Antwort " + (i + 1) + " ist richtig"
+
                         );
 
                         const input = el("input", "");
 
                         input.type = "text";
+
                         input.value = saved?.choices?.[i] || "";
+
                         input.placeholder = "Antwort " + (i + 1);
+
                         input.maxLength = 1000;
 
                         input.setAttribute(
@@ -256,13 +290,11 @@ export function createQuizTools(api) {
                         answers.append(row);
 
                         inputs.push(input);
-                        radio.push(check);
 
+                        checks.push(check);
                     }
 
-                    fields = { inputs, radio };
-
-                // RICHTIG ODER FALSCH
+                    fields = { inputs, checks };
 
                 } else if (type.value === "boolean") {
 
@@ -271,6 +303,7 @@ export function createQuizTools(api) {
                         answer: selectField(
 
                             answers,
+
                             "Richtige Antwort",
 
                             [
@@ -281,56 +314,57 @@ export function createQuizTools(api) {
                             saved?.answer === false
                                 ? "false"
                                 : "true"
-
                         )
-
                     };
-
-                // OFFENE FRAGE
 
                 } else {
 
                     fields = {
 
                         answer: editorField(
+
                             answers,
+
                             "Musterantwort",
+
                             "textarea",
+
                             saved?.answer,
+
                             4000,
+
                             true
                         )
-
                     };
-
                 }
-
             }
 
             renderAnswers(original);
 
-            type.addEventListener("change", () => {
-                renderAnswers();
-            });
+            type.addEventListener(
+                "change",
+                () => renderAnswers()
+            );
 
-            // EINGABEN SAMMELN
+
+            // FRAGE SPEICHERN
 
             function collect() {
 
                 const question = prompt.value.trim();
 
                 if (!question) {
-
-                    throw new Error(
-                        "Bitte gib jede Frage ein."
-                    );
-
+                    throw new Error("Bitte gib jede Frage ein.");
                 }
 
                 const base = {
+
                     type: type.value,
+
                     question,
+
                     explanation: explanation.value.trim()
+
                 };
 
                 if (type.value === "multiple") {
@@ -339,35 +373,55 @@ export function createQuizTools(api) {
                         input => input.value.trim()
                     );
 
-                    const chosen = fields.radio.findIndex(
-                        radio => radio.checked
-                    );
+                    const chosen = fields.checks
 
-                    const included = choices.map(
-                        (text, index) => ({ text, index })
-                    ).filter(choice => choice.text);
+                        .map((check, index) =>
+                            check.checked ? index : -1
+                        )
 
-                    if (included.length < 2 || !choices[chosen]) {
+                        .filter(i => i >= 0);
+
+                    const included = choices
+
+                        .map((text, index) => ({ text, index }))
+
+                        .filter(c => c.text);
+
+                    if (
+                        included.length < 2 ||
+                        !chosen.length ||
+                        chosen.some(i => !choices[i])
+                    ) {
 
                         throw new Error(
-                            "Jede Multiple-Choice-Frage braucht mindestens zwei Antworten und eine markierte richtige Antwort."
+                            "Gib mindestens zwei Antworten ein und markiere mindestens eine richtige, ausgefüllte Antwort."
                         );
-
                     }
 
-                    const unique = new Set(
-                        included.map(
-                            c => c.text.toLocaleLowerCase("de")
-                        )
-                    );
+                    if (
 
-                    if (unique.size !== included.length) {
+                        new Set(
+                            included.map(c =>
+                                c.text.toLocaleLowerCase("de")
+                            )
+                        ).size !== included.length
+
+                    ) {
 
                         throw new Error(
                             "Die Antworten einer Frage müssen unterschiedlich sein."
                         );
-
                     }
+
+                    const correct = included
+
+                        .map((c, index) =>
+                            chosen.includes(c.index)
+                                ? index
+                                : -1
+                        )
+
+                        .filter(i => i >= 0);
 
                     return {
 
@@ -375,21 +429,22 @@ export function createQuizTools(api) {
 
                         choices: included.map(c => c.text),
 
-                        correct: included.findIndex(
-                            c => c.index === chosen
-                        )
+                        correct: correct[0],
+
+                        correct_indices: correct
 
                     };
-
                 }
 
                 if (type.value === "boolean") {
 
                     return {
-                        ...base,
-                        answer: fields.answer.value === "true"
-                    };
 
+                        ...base,
+
+                        answer: fields.answer.value === "true"
+
+                    };
                 }
 
                 const answer = fields.answer.value.trim();
@@ -397,27 +452,20 @@ export function createQuizTools(api) {
                 if (!answer) {
 
                     throw new Error(
-                        "Bitte gib eine Musterantwort ein."
+                        "Bitte gib eine Musterantwort für jede offene Frage ein."
                     );
-
                 }
 
                 return { ...base, answer };
-
             }
 
-            rows.push({
-                card,
-                label,
-                remove,
-                collect
-            });
+            rows.push({ card, label, remove, collect });
 
             list.append(card);
 
             updateNumbers();
-
         }
+
 
         function updateNumbers() {
 
@@ -430,12 +478,13 @@ export function createQuizTools(api) {
             });
 
             add.disabled = rows.length >= 50;
-
         }
+
 
         const add = button(
 
             "＋ Weitere Frage",
+
             "lq-material-secondary",
 
             () => addQuestion()
@@ -456,7 +505,6 @@ export function createQuizTools(api) {
 
         }
 
-        // QUIZ SPEICHERN
 
         const save = el(
             "button",
@@ -473,6 +521,7 @@ export function createQuizTools(api) {
         form.append(save, status);
 
         let saving = false;
+
 
         form.addEventListener("submit", async event => {
 
@@ -491,7 +540,6 @@ export function createQuizTools(api) {
                     throw new Error(
                         "Bitte gib deinem Quiz einen Titel."
                     );
-
                 }
 
                 questions = rows.map(row => row.collect());
@@ -499,8 +547,8 @@ export function createQuizTools(api) {
             } catch (error) {
 
                 status.textContent = error.message;
-                return;
 
+                return;
             }
 
             saving = true;
@@ -527,13 +575,18 @@ export function createQuizTools(api) {
 
                 if (material) {
 
-                    result = await supabase
-                        .from(TABLE)
+                    result = await supabase.from(TABLE)
+
                         .update(data)
+
                         .eq("id", id)
+
                         .eq("user_id", user)
+
                         .eq("kind", "quiz")
+
                         .select("id");
+
 
                     if (!result.error && !result.data?.length) {
 
@@ -543,13 +596,16 @@ export function createQuizTools(api) {
 
                 } else {
 
-                    result = await supabase
-                        .from(TABLE)
+                    result = await supabase.from(TABLE)
+
                         .upsert({
 
                             ...data,
+
                             id,
+
                             user_id: user,
+
                             kind: "quiz"
 
                         }, {
@@ -557,7 +613,6 @@ export function createQuizTools(api) {
                             onConflict: "id"
 
                         });
-
                 }
 
                 if (result.error) throw result.error;
@@ -567,7 +622,6 @@ export function createQuizTools(api) {
                     if (current(token, user)) showList();
 
                     await loadMaterials();
-
                 }
 
             } catch (error) {
@@ -584,25 +638,28 @@ export function createQuizTools(api) {
             } finally {
 
                 saving = false;
+
                 save.disabled = false;
-
             }
-
         });
 
         root.append(form);
 
         title.focus();
-
     }
 
-    // RICHTIGE ANTWORT
+
+    // RICHTIGE ANTWORT ANZEIGEN
 
     function answerLabel(question) {
 
         if (question.type === "multiple") {
 
-            return question.choices[question.correct];
+            return correctIndices(question)
+
+                .map(i => question.choices[i])
+
+                .join(", ");
 
         }
 
@@ -613,31 +670,42 @@ export function createQuizTools(api) {
         }
 
         return question.answer;
-
     }
 
-    // QUIZ STARTEN
+
+    // QUIZ SPIELEN
 
     function openQuiz(material, review = null) {
 
         if (!scope() || root.hidden) return;
 
-        beginView("quiz");
+       const gardenView = beginView("quiz");
+const gardenUserId = getAccount();
+const gardenRunId = crypto.randomUUID();
+
+let gardenCounted = false;
 
         const questions = review || questionsOf(material);
 
         let index = 0;
+
         let results = [];
-        let selected = null;
+
+        let selected = [];
+
         let typed = "";
+
         let stage = "answer";
+
 
         function record(correct, answer) {
 
             results.push({
 
                 question: questions[index],
+
                 correct,
+
                 answer
 
             });
@@ -645,20 +713,22 @@ export function createQuizTools(api) {
             stage = "feedback";
 
             draw();
-
         }
+
 
         function next() {
 
             index++;
 
-            selected = null;
+            selected = [];
+
             typed = "";
+
             stage = "answer";
 
             draw();
-
         }
+
 
         function draw() {
 
@@ -667,8 +737,7 @@ export function createQuizTools(api) {
             const panel = el("section", "lq-quiz-play");
 
             const header = el(
-                "div",
-                "lq-material-editor-top"
+                "div", "lq-material-editor-top"
             );
 
             header.append(
@@ -679,27 +748,40 @@ export function createQuizTools(api) {
                     showList
                 ),
 
-                el(
-                    "h3",
-                    "lq-material-heading",
-                    material.title
-                )
+                el("h3", "lq-material-heading", material.title)
 
             );
 
             panel.append(header);
 
+
             // AUSWERTUNG
 
-            if (index >= questions.length) {
+           if (index >= questions.length) {
 
-                const count = results.filter(
-                    result => result.correct
-                ).length;
+    if (
+        review === null &&
+        questions.length > 0 &&
+        results.length === questions.length &&
+        !gardenCounted &&
+        current(gardenView, gardenUserId)
+    ) {
 
-                const mistakes = results.filter(
-                    result => !result.correct
-                );
+        gardenCounted = true;
+
+        document.dispatchEvent(
+            new CustomEvent("learnique-learning-completed", {
+                detail: {
+                    userId: gardenUserId,
+                    id: gardenRunId
+                }
+            })
+        );
+    }
+
+                const count = results.filter(r => r.correct).length;
+
+                const mistakes = results.filter(r => !r.correct);
 
                 const score = el("div", "lq-quiz-result");
 
@@ -707,37 +789,27 @@ export function createQuizTools(api) {
 
                     el("p", "", "Quiz abgeschlossen"),
 
-                    el(
-                        "strong",
-                        "",
-                        count + " / " + questions.length
-                    ),
+                    el("strong", "",
+                        count + " / " + questions.length),
 
-                    el(
-                        "p",
-                        "",
-                        questions.length
-                            ? Math.round(
-                                count / questions.length * 100
-                            ) + " % richtig"
-                            : "Dieses Quiz enthält noch keine Fragen."
-                    )
+                    el("p", "", questions.length
+
+                        ? Math.round(count / questions.length * 100) +
+                            " % richtig"
+
+                        : "Dieses Quiz enthält noch keine Fragen.")
 
                 );
 
                 panel.append(score);
 
-                // FALSCHE FRAGEN WIEDERHOLEN
 
                 if (mistakes.length) {
 
                     panel.append(
 
-                        el(
-                            "h3",
-                            "lq-material-heading",
-                            "Diese Fragen kannst du wiederholen"
-                        )
+                        el("h3", "lq-material-heading",
+                            "Diese Fragen kannst du wiederholen")
 
                     );
 
@@ -747,29 +819,19 @@ export function createQuizTools(api) {
 
                         item.append(
 
-                            el(
-                                "strong",
-                                "",
-                                entry.question.question
-                            ),
+                            el("strong", "",
+                                entry.question.question),
 
-                            el(
-                                "p",
-                                "",
-                                "Deine Antwort: " + entry.answer
-                            ),
+                            el("p", "",
+                                "Deine Antwort: " + entry.answer),
 
-                            el(
-                                "p",
-                                "",
+                            el("p", "",
                                 "Richtige Antwort: " +
-                                answerLabel(entry.question)
-                            )
+                                answerLabel(entry.question))
 
                         );
 
                         panel.append(item);
-
                     });
 
                     panel.append(
@@ -786,23 +848,29 @@ export function createQuizTools(api) {
                             )
 
                         )
-
                     );
-
                 }
 
                 panel.append(
 
                     button(
+
                         "Quiz erneut starten",
+
                         "lq-material-secondary",
+
                         () => openQuiz(material)
+
                     ),
 
                     button(
+
                         "Zur Übersicht",
+
                         "lq-material-secondary",
+
                         showList
+
                     )
 
                 );
@@ -810,16 +878,13 @@ export function createQuizTools(api) {
                 root.append(panel);
 
                 return;
-
             }
 
-            // AKTUELLE FRAGE
 
             const q = questions[index];
 
             const progress = el(
-                "progress",
-                "lq-study-progress"
+                "progress", "lq-study-progress"
             );
 
             progress.max = questions.length;
@@ -829,12 +894,9 @@ export function createQuizTools(api) {
 
             panel.append(
 
-                el(
-                    "p",
-                    "",
+                el("p", "",
                     "Frage " + (index + 1) +
-                    " von " + questions.length
-                ),
+                    " von " + questions.length),
 
                 progress
 
@@ -844,44 +906,140 @@ export function createQuizTools(api) {
 
             card.append(
 
-                el(
+                el("small", "", q.type === "multiple"
 
-                    "small",
-                    "",
+                    ? "Multiple Choice"
 
-                    q.type === "multiple"
+                    : q.type === "boolean"
 
-                        ? "Multiple Choice"
+                        ? "Richtig oder falsch"
 
-                        : q.type === "boolean"
-
-                            ? "Richtig oder falsch"
-
-                            : "Offene Frage"
-
-                ),
+                        : "Offene Frage"),
 
                 el("h3", "", q.question)
 
             );
 
-            // MULTIPLE CHOICE UND RICHTIG/FALSCH
 
-            if (q.type !== "open") {
+            // MULTIPLE CHOICE – MEHRERE ANTWORTEN
 
-                const options = q.type === "multiple"
+            if (q.type === "multiple") {
 
-                    ? q.choices
+                const correct = correctIndices(q);
 
-                    : ["Richtig", "Falsch"];
+                card.append(
 
-                const correctIndex = q.type === "multiple"
+                    el("p", "lq-quiz-hint",
 
-                    ? q.correct
+                        "Wähle alle Antworten aus, die deiner Meinung nach richtig sind.")
 
-                    : q.answer ? 0 : 1;
+                );
 
-                options.forEach((text, i) => {
+                q.choices.forEach((text, i) => {
+
+                    let cls = "lq-quiz-option";
+
+                    const marked = selected.includes(i);
+
+                    if (stage === "answer" && marked) {
+
+                        cls += " selected";
+                    }
+
+                    if (stage === "feedback") {
+
+                        if (correct.includes(i)) {
+
+                            cls += " correct";
+
+                        } else if (marked) {
+
+                            cls += " incorrect";
+                        }
+                    }
+
+                    const choice = button(
+
+                        (marked ? "✓ " : "") + text,
+
+                        cls,
+
+                        () => {
+
+                            if (stage !== "answer") return;
+
+                            selected = marked
+
+                                ? selected.filter(n => n !== i)
+
+                                : [...selected, i];
+
+                            draw();
+                        }
+                    );
+
+                    choice.setAttribute(
+
+                        "aria-pressed",
+
+                        String(marked)
+
+                    );
+
+                    choice.disabled = stage !== "answer";
+
+                    card.append(choice);
+                });
+
+
+                if (stage === "answer") {
+
+                    const check = button(
+
+                        "Antwort prüfen",
+
+                        "lq-material-primary",
+
+                        () => {
+
+                            if (
+                                !selected.length ||
+                                stage !== "answer"
+                            ) return;
+
+                            const right =
+
+                                selected.length === correct.length &&
+
+                                selected.every(i =>
+                                    correct.includes(i)
+                                );
+
+                            record(
+
+                                right,
+
+                                selected.map(i =>
+                                    q.choices[i]
+                                ).join(", ")
+
+                            );
+                        }
+                    );
+
+                    check.disabled = !selected.length;
+
+                    card.append(check);
+                }
+
+
+            // RICHTIG ODER FALSCH
+
+            } else if (q.type === "boolean") {
+
+                const correctIndex = q.answer ? 0 : 1;
+
+                ["Richtig", "Falsch"].forEach((text, i) => {
 
                     let cls = "lq-quiz-option";
 
@@ -891,36 +1049,33 @@ export function createQuizTools(api) {
 
                             cls += " correct";
 
-                        } else if (i === selected) {
+                        } else if (selected.includes(i)) {
 
                             cls += " incorrect";
-
                         }
-
                     }
 
                     const choice = button(
 
                         text,
+
                         cls,
 
                         () => {
 
                             if (stage !== "answer") return;
 
-                            selected = i;
+                            selected = [i];
 
                             record(i === correctIndex, text);
-
                         }
-
                     );
 
                     choice.disabled = stage !== "answer";
 
                     card.append(choice);
-
                 });
+
 
             // OFFENE FRAGEN
 
@@ -929,10 +1084,15 @@ export function createQuizTools(api) {
                 const response = editorField(
 
                     card,
+
                     "Deine Antwort",
+
                     "textarea",
+
                     typed,
+
                     4000,
+
                     true
 
                 );
@@ -940,9 +1100,10 @@ export function createQuizTools(api) {
                 const note = el(
 
                     "p",
+
                     "lq-quiz-hint",
 
-                    "Vergleiche deine Antwort anschließend mit der Musterantwort."
+                    "Bei offenen Fragen vergleichst du deine Antwort selbst mit der Musterantwort."
 
                 );
 
@@ -959,16 +1120,14 @@ export function createQuizTools(api) {
                         if (!typed) {
 
                             response.focus();
-                            return;
 
+                            return;
                         }
 
                         stage = "self-check";
 
                         draw();
-
                     }
-
                 );
 
                 card.append(note, reveal);
@@ -977,11 +1136,13 @@ export function createQuizTools(api) {
 
                 card.append(
 
-                    el("p", "lq-quiz-hint", "Deine Antwort"),
+                    el("p", "lq-quiz-hint",
+                        "Deine Antwort"),
 
                     el("p", "lq-quiz-response", typed),
 
-                    el("p", "lq-quiz-hint", "Musterantwort"),
+                    el("p", "lq-quiz-hint",
+                        "Musterantwort"),
 
                     el("p", "lq-quiz-response", q.answer)
 
@@ -989,34 +1150,38 @@ export function createQuizTools(api) {
 
                 if (stage === "self-check") {
 
-                    const self = el(
-                        "div",
-                        "lq-material-actions"
-                    );
+                    const self = el("div", "lq-material-actions");
 
                     self.append(
 
                         button(
+
                             "Nochmal lernen",
+
                             "lq-material-secondary",
+
                             () => record(false, typed)
+
                         ),
 
                         button(
+
                             "Gewusst ✓",
+
                             "lq-material-primary",
+
                             () => record(true, typed)
+
                         )
 
                     );
 
                     card.append(self);
-
                 }
-
             }
 
-            // FEEDBACK NACH DER ANTWORT
+
+            // FEEDBACK
 
             if (stage === "feedback") {
 
@@ -1027,7 +1192,10 @@ export function createQuizTools(api) {
                     "div",
 
                     "lq-quiz-feedback " +
-                    (last.correct ? "correct" : "incorrect")
+
+                        (last.correct
+                            ? "correct"
+                            : "incorrect")
 
                 );
 
@@ -1035,28 +1203,20 @@ export function createQuizTools(api) {
 
                 feedback.append(
 
-                    el(
-                        "strong",
-                        "",
-                        last.correct
-                            ? "Richtig!"
-                            : "Noch nicht ganz."
-                    ),
+                    el("strong", "", last.correct
 
-                    el(
-                        "p",
-                        "",
-                        "Richtige Antwort: " + answerLabel(q)
-                    )
+                        ? "Richtig!"
+
+                        : "Noch nicht ganz."),
+
+                    el("p", "",
+                        "Richtige Antwort: " + answerLabel(q))
 
                 );
 
                 if (q.explanation) {
 
-                    feedback.append(
-                        el("p", "", q.explanation)
-                    );
-
+                    feedback.append(el("p", "", q.explanation));
                 }
 
                 card.append(
@@ -1076,27 +1236,20 @@ export function createQuizTools(api) {
                         next
 
                     )
-
                 );
-
             }
 
             panel.append(card);
 
             root.append(panel);
-
         }
 
         draw();
-
     }
 
     return {
-
         questionsOf,
         openEditor,
         openQuiz
-
     };
-
 }

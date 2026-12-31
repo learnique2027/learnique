@@ -1,4 +1,5 @@
 import { supabase } from "./supabase.js";
+import { mountUploader } from "./uploads.js";
 
 // KI-FUNKTIONEN
 
@@ -1055,6 +1056,29 @@ export function initAI(getUser, generate = null) {
 
             source.required = true;
 
+mountUploader(panel, value => {
+
+    if (!valid(ctx) ||
+        root.hidden ||
+        ctx.busy ||
+        !source.isConnected) return false;
+
+    if (draft.source.trim() &&
+        draft.source.trim() !== value &&
+        !confirm("Vorhandenen Lerntext ersetzen?")) {
+
+        return false;
+
+    }
+
+    draft.source = value;
+
+    source.value = value;
+
+    return true;
+
+});
+
             const options = el(
                 "div",
                 "lq-ai-options"
@@ -1401,7 +1425,33 @@ export function initAI(getUser, generate = null) {
         }
 
     }
+// KI-MODUS AUS ANDEREN LERNBEREICHEN ÖFFNEN
 
+document.addEventListener("learnique:ai-mode", event => {
+
+    const target = event.detail?.mode;
+
+    if (!["flashcards", "summary", "quiz"].includes(target)) {
+        return;
+    }
+
+    if (event.detail.userId !== getUser()?.id) {
+        return;
+    }
+
+    update();
+
+    if (!valid(state) || root.hidden || state.busy) {
+        return;
+    }
+
+    state.mode = target;
+    state.message = "";
+    state.error = false;
+
+    render(state);
+
+});
     const observer = new MutationObserver(update);
 
     observer.observe(dashboard, {
