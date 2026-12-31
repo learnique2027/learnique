@@ -50,82 +50,129 @@ function status(message) {
 
 async function getEngine() {
 
-    if (!navigator.gpu) {
-
-        throw fail(
-            "Dieser Browser unterstützt kein WebGPU. Versuche es mit aktuellem Chrome oder Edge auf einem geeigneten Computer."
-        );
-
-    }
-
     if (!enginePromise) {
-
-        if (!confirm(
-
-            "Die Lern-KI lädt beim ersten Start ein Modell herunter (rund 300 MB plus Programmdateien). Möchtest du fortfahren?"
-
-        )) {
-
-            throw fail("Download abgebrochen.");
-
-        }
 
         enginePromise = (async () => {
 
-            status("KI wird vorbereitet …");
+            let gpuAvailable = false;
 
-            const { CreateMLCEngine } = await import(LIB);
+            try {
 
-            return CreateMLCEngine(MODEL, {
+                if (navigator.gpu) {
 
-                initProgressCallback(report) {
+                    const adapter =
+                        await navigator.gpu.requestAdapter();
 
-                    const percent = Math.max(
+                    gpuAvailable = !!adapter;
+                }
 
-                        0,
+            } catch (error) {
 
-                        Math.min(
-                            100,
-                            Math.round(report.progress * 100)
-                        )
+                console.warn(
+                    "WebGPU nicht verfügbar:",
+                    error.message
+                );
 
-                    );
+            }
 
-                    status(
-                        "KI wird geladen … " + percent + " %"
+            // SCHNELLE GPU-KI
+
+            if (gpuAvailable) {
+
+                const accepted = confirm(
+                    "Die schnelle Lern-KI benötigt beim ersten Start einen Modelldownload von rund 300 MB plus Programmdateien. Fortfahren?"
+                );
+
+                if (!accepted) {
+                    throw fail("Download abgebrochen.");
+                }
+
+                try {
+
+                    status("Schnelle GPU-KI wird vorbereitet …");
+
+                    const { CreateMLCEngine } =
+                        await import(LIB);
+
+                    return await CreateMLCEngine(MODEL, {
+
+                        initProgressCallback(report) {
+
+                            const percent = Math.max(
+                                0,
+                                Math.min(
+                                    100,
+                                    Math.round(report.progress * 100)
+                                )
+                            );
+
+                            status(
+                                "GPU-KI wird geladen … " +
+                                percent + " %"
+                            );
+
+                        }
+
+                    });
+
+                } catch (error) {
+
+                    console.warn(
+                        "Learnique GPU-Modus nicht verfügbar:",
+                        error.message
                     );
 
                 }
+            }
 
-            });
+            // CPU-AUSWEICHLÖSUNG
+
+            const acceptedCPU = confirm(
+
+                "Auf diesem Gerät ist die GPU-KI nicht verfügbar. " +
+
+                "Möchtest du den kostenlosen CPU-Modus ausprobieren? " +
+
+                "Beim ersten Start werden über 500 MB heruntergeladen. " +
+
+                "Antworten können mehrere Minuten dauern."
+
+            );
+
+            if (!acceptedCPU) {
+                throw fail("CPU-Download abgebrochen.");
+            }
+
+            status("CPU-Modus wird vorbereitet …");
+
+            const { createCPUEngine } =
+                await import("./ai-cpu.js?v=1");
+
+            return await createCPUEngine(status);
 
         })().catch(error => {
 
             enginePromise = null;
 
             console.error(
-                "WebLLM Start:",
+                "Learnique KI-Start:",
                 error.message
             );
 
-            throw fail(
-    "KI-Startfehler: " +
-    (error?.name || "Error") +
-    " – " +
-    String(error?.message || error).slice(0, 300)
-);
-
-           
+            throw error.userMessage
+                ? error
+                : fail(
+                    "KI-Startfehler: " +
+                    String(error.message || error).slice(0, 300)
+                );
 
         });
-
     }
 
     return enginePromise;
-
 }
 
-// KI-ANTWORT GENERIEREN
+
 
 async function complete(
 
