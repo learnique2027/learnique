@@ -109,10 +109,13 @@ async function getEngine() {
             );
 
             throw fail(
+    "KI-Startfehler: " +
+    (error?.name || "Error") +
+    " – " +
+    String(error?.message || error).slice(0, 300)
+);
 
-                "Das KI-Modell konnte nicht geladen werden. Prüfe Internetverbindung, Browser und Arbeitsspeicher."
-
-            );
+           
 
         });
 
